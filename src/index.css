@@ -1,7 +1,7 @@
 /* ==========================================================================
    GLORZEN EDITORIAL DESIGN SYSTEM
    Primary Palette: Pure Black, Crisp White & Subtle Dark-Grey Tones
-   Selective Brand Accents: Subtle Purple, Blue & Pink only on key elements
+   Selective Brand Accents: Subtle Blue-Purple Gradient where appropriate
    Typography: Newsreader (Editorial Display) + Arimo (Interface & Prose)
    ========================================================================== */
 
@@ -31,15 +31,15 @@
   --border-regular: #2d2d32;
   --border-hover: #44444a;
 
-  /* Selective Glorzen Brand Accents (used sparingly) */
+  /* Selective Glorzen Brand Accents */
   --brand-purple: #8b5cf6;
   --brand-violet: #7c3aed;
-  --brand-blue: #38bdf8;
+  --brand-blue: #3b82f6;
   --brand-pink: #ec4899;
   --brand-pink-soft: #f472b6;
-  --brand-gradient: linear-gradient(135deg, #38bdf8 0%, #8b5cf6 55%, #ec4899 100%);
+  --brand-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
 
-  /* Phone Hardware Tokens (Prototype Faithful) */
+  /* Phone Hardware Tokens */
   --phone-body: #171717;
   --phone-bezel: #111111;
   --phone-shadow: #050505;
@@ -58,17 +58,12 @@
   --col-width: 1214px;
   --col-margin: 113px;
 
-  /* Clean Tactile Shadows (No Neon) */
+  /* Clean Tactile Shadows */
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
 
-  /* Social Hover Accents */
-  --glow-social-github: 0 4px 16px rgba(255, 255, 255, 0.12);
-  --glow-social-linkedin: 0 4px 18px rgba(56, 189, 248, 0.2);
-  --glow-social-email: 0 4px 18px rgba(236, 72, 153, 0.2);
-
-  --transition-fast: 160ms ease;
-  --transition-normal: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-normal: 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -77,6 +72,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -102,6 +98,7 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+  touch-action: manipulation;
 }
 
 button {
@@ -110,6 +107,8 @@ button {
   background: none;
   cursor: pointer;
   color: inherit;
+  touch-action: manipulation;
+  user-select: none;
 }
 
 input,
@@ -123,8 +122,33 @@ img {
   max-width: 100%;
 }
 
+/* Clean, modern keyboard-only focus rings (never flash on mouse click or tap) */
+a:focus,
+button:focus,
+[role='tab']:focus,
+[role='button']:focus {
+  outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role='tab']:focus-visible,
+[role='button']:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+
+.editorial-input {
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.editorial-input:focus {
+  outline: none;
+  border-color: rgba(139, 92, 246, 0.55) !important;
+}
+
 /* ==========================================================================
-   CONTAINER & MARGIN SYSTEM (Matches Prototype 1214px Column)
+   CONTAINER & MARGIN SYSTEM
    ========================================================================== */
 
 .container {
@@ -249,7 +273,7 @@ img {
 }
 
 /* ==========================================================================
-   BUTTONS & PILLS (Prototype Crisp Pills + Selective Primary CTA Glow)
+   BUTTONS & PILLS (Clean 180ms Micro-interactions, Zero Flash)
    ========================================================================== */
 
 .pill-btn {
@@ -259,7 +283,7 @@ img {
   gap: 8px;
   background-color: var(--ground-paper);
   color: var(--ink-dark);
-  border-radius: 50px;
+  border-radius: 9999px;
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
@@ -267,17 +291,20 @@ img {
   min-height: 46px;
   letter-spacing: -0.01em;
   border: 1px solid transparent;
-  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: transform var(--transition-fast), opacity var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
   white-space: nowrap;
 }
 
-.pill-btn:hover {
-  transform: translateY(-2px);
-  background-color: var(--ink-white);
+@media (hover: hover) and (pointer: fine) {
+  .pill-btn:hover {
+    background-color: var(--ink-white);
+    opacity: 0.94;
+  }
 }
 
 .pill-btn:active {
-  transform: translateY(0);
+  transform: scale(0.975);
+  opacity: 0.88;
 }
 
 .pill-btn--lg {
@@ -293,23 +320,49 @@ img {
   border: 1px solid var(--border-regular);
 }
 
-.pill-btn--outline:hover {
-  background-color: var(--bg-surface);
-  border-color: var(--border-hover);
-  color: var(--ink-white);
+@media (hover: hover) and (pointer: fine) {
+  .pill-btn--outline:hover {
+    background-color: var(--bg-surface);
+    border-color: var(--border-hover);
+    color: var(--ink-white);
+    opacity: 1;
+  }
 }
 
-/* Selective primary CTA accent (subtle gradient + controlled soft glow) */
+.pill-btn--outline:active {
+  background-color: var(--bg-surface);
+  transform: scale(0.975);
+  opacity: 0.9;
+}
+
 .pill-btn--brand {
   background: var(--brand-gradient);
   color: var(--ink-white);
   border: none;
-  box-shadow: 0 4px 18px rgba(139, 92, 246, 0.24);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.2);
 }
 
-.pill-btn--brand:hover {
-  background: var(--brand-gradient);
-  box-shadow: 0 6px 24px rgba(139, 92, 246, 0.34), 0 0 14px rgba(56, 189, 248, 0.16);
+@media (hover: hover) and (pointer: fine) {
+  .pill-btn--brand:hover {
+    background: var(--brand-gradient);
+    opacity: 0.93;
+  }
+}
+
+.pill-btn--brand:active {
+  transform: scale(0.975);
+  opacity: 0.88;
+}
+
+/* Subtle interactive press button (Like, Share, FAQ, Tabs) */
+.ui-action-btn {
+  border-radius: 8px;
+  transition: color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.ui-action-btn:active {
+  transform: scale(0.95);
+  opacity: 0.8;
 }
 
 /* ==========================================================================
@@ -320,17 +373,18 @@ img {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 22px;
-  transition: transform var(--transition-normal), border-color var(--transition-normal), background-color var(--transition-normal);
+  transition: border-color var(--transition-normal), background-color var(--transition-normal), transform var(--transition-normal);
 }
 
-.editorial-card:hover {
-  background-color: var(--bg-surface-hover);
-  border-color: var(--border-regular);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .editorial-card:hover {
+    background-color: var(--bg-surface-hover);
+    border-color: var(--border-regular);
+  }
 }
 
 /* ==========================================================================
-   PHONE HARDWARE MOCKUPS (Prototype Faithful)
+   PHONE HARDWARE MOCKUPS
    ========================================================================== */
 
 .phone-frame {
@@ -522,21 +576,28 @@ img {
 }
 
 .gallery-arrow {
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   background-color: var(--ground-paper);
   color: var(--ink-dark);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  transition: transform 150ms ease, opacity 150ms ease, background-color 150ms ease;
+  font-size: 19px;
+  transition: transform var(--transition-fast), opacity var(--transition-fast), background-color var(--transition-fast);
 }
 
-.gallery-arrow:hover:not(:disabled) {
-  transform: scale(1.04);
-  background-color: var(--ink-white);
+@media (hover: hover) and (pointer: fine) {
+  .gallery-arrow:hover:not(:disabled) {
+    background-color: var(--ink-white);
+    opacity: 0.92;
+  }
+}
+
+.gallery-arrow:active:not(:disabled) {
+  transform: scale(0.94);
+  opacity: 0.85;
 }
 
 .gallery-arrow:disabled {
@@ -592,12 +653,18 @@ img {
 }
 
 /* ==========================================================================
-   UNDERLINE LINK ANIMATION (Prototype Clean White Underline)
+   UNDERLINE LINK ANIMATION (Clean Underline, Rounded Focus)
    ========================================================================== */
 
 .editorial-link {
   position: relative;
   display: inline-block;
+  border-radius: 4px;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.editorial-link:active {
+  opacity: 0.78;
 }
 
 .editorial-link::after {
@@ -613,48 +680,54 @@ img {
   transition: transform 200ms ease;
 }
 
-.editorial-link:hover::after,
+@media (hover: hover) and (pointer: fine) {
+  .editorial-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
 .editorial-link:focus-visible::after {
   transform: scaleX(1);
 }
 
 /* ==========================================================================
-   SOCIAL HOVER ACCENTS (GitHub, LinkedIn, Email)
+   SOCIAL BUTTONS (Clean Subtle Hover & Touch Feedback, Zero Harsh Glow)
    ========================================================================== */
 
 .social-link-github,
 .social-link-linkedin,
 .social-link-email {
-  transition: all 200ms ease;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
   color: var(--ink-secondary);
   border: 1px solid var(--border-regular);
   background: var(--bg-surface);
 }
 
-.social-link-github:hover {
-  color: var(--ink-white);
-  border-color: var(--ink-white);
-  box-shadow: var(--glow-social-github);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .social-link-github:hover {
+    color: var(--ink-white);
+    border-color: var(--border-hover);
+    background-color: var(--bg-surface-hover);
+  }
+
+  .social-link-linkedin:hover {
+    color: var(--ink-white);
+    border-color: rgba(59, 130, 246, 0.55);
+    background-color: var(--bg-surface-hover);
+  }
+
+  .social-link-email:hover {
+    color: var(--ink-white);
+    border-color: rgba(236, 72, 153, 0.55);
+    background-color: var(--bg-surface-hover);
+  }
 }
 
-.social-link-linkedin:hover {
-  color: var(--brand-blue);
-  border-color: var(--brand-blue);
-  box-shadow: var(--glow-social-linkedin);
-  transform: translateY(-2px);
-}
-
-.social-link-email:hover {
-  color: var(--brand-pink-soft);
-  border-color: var(--brand-pink);
-  box-shadow: var(--glow-social-email);
-  transform: translateY(-2px);
-}
-
-:focus-visible {
-  outline: 2px solid var(--ink-white);
-  outline-offset: 3px;
+.social-link-github:active,
+.social-link-linkedin:active,
+.social-link-email:active {
+  transform: scale(0.95);
+  opacity: 0.85;
 }
 
 @media (prefers-reduced-motion: reduce) {

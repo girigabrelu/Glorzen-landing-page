@@ -524,9 +524,9 @@ export default function HeroSection() {
           width: 128px;
           height: 128px;
           border-radius: 50%;
-          border: 1px solid rgba(139, 92, 246, 0.32);
+          border: 1px solid rgba(139, 92, 246, 0.25);
           background: radial-gradient(circle, rgba(20, 20, 24, 0.96) 0%, rgba(9, 9, 10, 0.92) 100%);
-          box-shadow: 0 0 28px rgba(139, 92, 246, 0.16);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -541,7 +541,7 @@ export default function HeroSection() {
           padding: 4px;
           border-radius: 12px;
           border: 1px solid rgba(255, 255, 255, 0.14);
-          box-shadow: 0 0 16px rgba(139, 92, 246, 0.24);
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
         }
 
         .orbital-wheel {
@@ -585,15 +585,33 @@ export default function HeroSection() {
           white-space: nowrap;
           cursor: pointer;
           user-select: none;
-          transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+          transition: background 180ms ease, border-color 180ms ease, opacity 180ms ease;
           will-change: transform;
         }
 
-        .orbital-card:hover,
+        @media (hover: hover) and (pointer: fine) {
+          .orbital-card:hover {
+            background: var(--ground-paper);
+            border-color: rgba(139, 92, 246, 0.45);
+          }
+
+          .orbital-card:hover .orbital-word-text {
+            color: var(--ink-dark);
+          }
+        }
+
         .orbital-card--selected {
           background: var(--ground-paper);
-          border-color: rgba(139, 92, 246, 0.65);
-          box-shadow: 0 0 16px rgba(139, 92, 246, 0.25);
+          border-color: rgba(139, 92, 246, 0.5);
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .orbital-card:focus-visible {
+          box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.65);
+        }
+
+        .orbital-card:active {
+          opacity: 0.85;
         }
 
         .orbital-word-text {
@@ -605,7 +623,6 @@ export default function HeroSection() {
           transition: color 180ms ease;
         }
 
-        .orbital-card:hover .orbital-word-text,
         .orbital-card--selected .orbital-word-text {
           color: var(--ink-dark);
         }
@@ -787,12 +804,19 @@ export default function HeroSection() {
           color: var(--ink-subtle);
           white-space: nowrap;
           position: relative;
-          padding-bottom: 6px;
-          transition: color 180ms ease;
+          padding: 4px 2px 6px;
+          border-radius: 6px;
+          transition: color 180ms ease, opacity 180ms ease;
         }
 
-        .feature-name:hover {
-          color: var(--ink-secondary);
+        @media (hover: hover) and (pointer: fine) {
+          .feature-name:hover {
+            color: var(--ink-secondary);
+          }
+        }
+
+        .feature-name:active {
+          opacity: 0.75;
         }
 
         .feature-name--active {
@@ -803,10 +827,11 @@ export default function HeroSection() {
         .feature-name--active::after {
           content: '';
           position: absolute;
-          left: 0;
-          right: 0;
+          left: 2px;
+          right: 2px;
           bottom: 0;
           height: 1.5px;
+          border-radius: 2px;
           background: var(--brand-gradient);
         }
 

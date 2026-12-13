@@ -324,6 +324,7 @@ export default function Footer() {
             <span style={{ color: 'var(--ink-bone)', fontWeight: 500 }}>Glorzen by Giri</span>
             <button
               type="button"
+              className="ui-action-btn"
               onClick={scrollToTop}
               aria-label="Back to top"
               style={{
@@ -336,13 +337,6 @@ export default function Footer() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontSize: '16px',
-                transition: 'transform 160ms ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)'
               }}
             >
               &#8593;

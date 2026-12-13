@@ -190,6 +190,7 @@ export default function FeelsShowcase() {
                     </p>
 
                     <textarea
+                      className="editorial-input"
                       value={draftFeel}
                       onChange={(e) => setDraftFeel(e.target.value)}
                       placeholder="What are you feeling?"
@@ -348,17 +349,19 @@ export default function FeelsShowcase() {
                     fontSize: '13.5px',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                     <button
                       type="button"
+                      className="ui-action-btn"
                       onClick={() => toggleLike(item.id)}
                       aria-label="Like this Feel"
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '6px',
+                        padding: '4px 6px',
+                        marginLeft: '-6px',
                         color: item.isLiked ? 'var(--brand-pink-soft)' : 'inherit',
-                        transition: 'color 160ms ease',
                       }}
                     >
                       <Heart size={16} fill={item.isLiked ? 'currentColor' : 'none'} />
@@ -373,14 +376,16 @@ export default function FeelsShowcase() {
 
                   <button
                     type="button"
+                    className="ui-action-btn"
                     onClick={() => handleShare(item.id)}
                     title="Share Feel"
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '5px',
-                      color: copiedId === item.id ? 'var(--brand-blue)' : 'inherit',
-                      transition: 'color 160ms ease',
+                      padding: '4px 8px',
+                      marginRight: '-8px',
+                      color: copiedId === item.id ? 'var(--ink-white)' : 'inherit',
                     }}
                   >
                     {copiedId === item.id ? (

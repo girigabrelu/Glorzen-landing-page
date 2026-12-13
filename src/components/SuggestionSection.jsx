@@ -71,6 +71,7 @@ export default function SuggestionSection() {
             <div style={{ marginBottom: '20px' }}>
               <textarea
                 id="glorzen-suggestion-input"
+                className="editorial-input"
                 value={suggestion}
                 onChange={(e) => {
                   setSuggestion(e.target.value)

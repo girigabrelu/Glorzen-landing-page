@@ -10,6 +10,11 @@ import {
 
 export default function AppPreviewSection() {
   const [activeTab, setActiveTab] = useState('feels')
+  const [connectedUsers, setConnectedUsers] = useState({})
+
+  const toggleConnect = (name) => {
+    setConnectedUsers((prev) => ({ ...prev, [name]: !prev[name] }))
+  }
 
   const tabs = [
     { id: 'feels', label: 'Feels Feed', icon: Layout },
@@ -222,6 +227,7 @@ export default function AppPreviewSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
+                    className="ui-action-btn"
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -231,12 +237,11 @@ export default function AppPreviewSection() {
                       fontSize: '13.5px',
                       fontWeight: 600,
                       border: isActive
-                        ? '1px solid rgba(139, 92, 246, 0.6)'
+                        ? '1px solid transparent'
                         : '1px solid var(--border-regular)',
                       background: isActive ? 'var(--ground-paper)' : 'transparent',
                       color: isActive ? '#080808' : 'var(--ink-secondary)',
-                      boxShadow: isActive ? '0 0 14px rgba(139, 92, 246, 0.16)' : 'none',
-                      transition: 'all 180ms ease',
+                      transition: 'background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 160ms ease, opacity 160ms ease',
                     }}
                   >
                     <IconComp
@@ -465,12 +470,14 @@ export default function AppPreviewSection() {
                       type="text"
                       placeholder="Discover writers sharing thoughts on philosophy, literature, personal growth..."
                       readOnly
+                      tabIndex={-1}
                       style={{
                         background: 'none',
                         border: 'none',
                         color: 'var(--ink-bone)',
                         width: '100%',
                         outline: 'none',
+                        pointerEvents: 'none',
                         fontSize: '13.5px',
                       }}
                     />
@@ -487,37 +494,41 @@ export default function AppPreviewSection() {
                       { name: 'Dr. Sophia Vance', bio: 'Cognitive Science & Reflection' },
                       { name: "Liam O'Connor", bio: 'Poetry & Late Night Thoughts' },
                       { name: 'Amara Chen', bio: 'Minimalist Life & Architecture' },
-                    ].map((user) => (
-                      <div
-                        key={user.name}
-                        style={{
-                          background: '#19191d',
-                          padding: '14px',
-                          borderRadius: '14px',
-                          border: '1px solid var(--border-subtle)',
-                        }}
-                      >
-                        <div style={{ fontWeight: 700, color: 'var(--ink-white)', fontSize: '14px' }}>
-                          {user.name}
-                        </div>
+                    ].map((user) => {
+                      const isConnected = Boolean(connectedUsers[user.name])
+                      return (
                         <div
+                          key={user.name}
                           style={{
-                            fontSize: '12.5px',
-                            color: 'var(--ink-muted)',
-                            margin: '4px 0 12px',
+                            background: '#19191d',
+                            padding: '14px',
+                            borderRadius: '14px',
+                            border: '1px solid var(--border-subtle)',
                           }}
                         >
-                          {user.bio}
+                          <div style={{ fontWeight: 700, color: 'var(--ink-white)', fontSize: '14px' }}>
+                            {user.name}
+                          </div>
+                          <div
+                            style={{
+                              fontSize: '12.5px',
+                              color: 'var(--ink-muted)',
+                              margin: '4px 0 12px',
+                            }}
+                          >
+                            {user.bio}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => toggleConnect(user.name)}
+                            className={`pill-btn ${isConnected ? '' : 'pill-btn--outline'}`}
+                            style={{ width: '100%', minHeight: '34px', padding: '6px 12px', fontSize: '12.5px' }}
+                          >
+                            {isConnected ? 'Connected' : 'Connect'}
+                          </button>
                         </div>
-                        <button
-                          type="button"
-                          className="pill-btn pill-btn--outline"
-                          style={{ width: '100%', minHeight: '34px', padding: '6px 12px', fontSize: '12.5px' }}
-                        >
-                          Connect
-                        </button>
-                      </div>
-                    ))}
+                      )
+                    })}
                   </div>
                 </div>
               )}

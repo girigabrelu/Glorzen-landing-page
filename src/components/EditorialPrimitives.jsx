@@ -176,26 +176,14 @@ export function PhoneTabBar({
         className={`tab-item ${isActive ? 'tab-item--active' : ''}`}
         style={{ color: isActive ? (dark ? '#ffffff' : '#111111') : iconColor }}
       >
-        {isActive && glowFeels && (
-          <span
-            aria-hidden="true"
-            style={{
-              position: 'absolute',
-              left: '50%',
-              top: '50%',
-              width: '62px',
-              height: '62px',
-              transform: 'translate(-50%, -50%)',
-              borderRadius: '50%',
-              background:
-                'radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, rgba(56, 189, 248, 0.25) 50%, rgba(139, 92, 246, 0) 75%)',
-              pointerEvents: 'none',
-              zIndex: 0,
-            }}
-          />
-        )}
         {isActive ? (
-          <div className="tab-tile tab-tile--white" style={{ zIndex: 1 }}>
+          <div
+            className="tab-tile tab-tile--white"
+            style={{
+              zIndex: 1,
+              border: glowFeels ? '1.5px solid rgba(139, 92, 246, 0.45)' : undefined,
+            }}
+          >
             {icon}
           </div>
         ) : (

@@ -73,6 +73,7 @@ export default function FaqSection() {
               >
                 <button
                   type="button"
+                  className="ui-action-btn"
                   onClick={() => toggleFaq(index)}
                   aria-expanded={isOpen}
                   style={{
@@ -86,6 +87,7 @@ export default function FaqSection() {
                     fontSize: '17.5px',
                     fontWeight: 600,
                     gap: '16px',
+                    borderRadius: '18px',
                   }}
                 >
                   <span>{faq.question}</span>
