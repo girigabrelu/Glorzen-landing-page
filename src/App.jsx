@@ -2,13 +2,14 @@ import React, { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
+import AboutSection from './components/AboutSection'
 import FeaturesSection from './components/FeaturesSection'
 import FeelsShowcase from './components/FeelsShowcase'
+import AnonymousSection from './components/AnonymousSection'
 import ProductExperience from './components/ProductExperience'
 import AppPreviewSection from './components/AppPreviewSection'
 import CommunitySection from './components/CommunitySection'
 import PrivacyTrust from './components/PrivacyTrust'
-import AboutSection from './components/AboutSection'
 import FaqSection from './components/FaqSection'
 import FinalCta from './components/FinalCta'
 import SuggestionSection from './components/SuggestionSection'
@@ -26,17 +27,21 @@ function ScrollToTop() {
 
 function LandingPage() {
   return (
-    <div className="glorzen-landing-page" style={{ position: 'relative', width: '100%', minHeight: '100vh' }}>
+    <div
+      className="glorzen-landing-page"
+      style={{ position: 'relative', width: '100%', minHeight: '100vh', backgroundColor: 'var(--bg-noir)' }}
+    >
       <Navbar />
       <main>
         <HeroSection />
+        <AboutSection />
         <FeaturesSection />
         <FeelsShowcase />
+        <AnonymousSection />
         <ProductExperience />
         <AppPreviewSection />
         <CommunitySection />
         <PrivacyTrust />
-        <AboutSection />
         <FaqSection />
         <FinalCta />
         <SuggestionSection />
@@ -60,4 +65,3 @@ export default function App() {
     </>
   )
 }
-

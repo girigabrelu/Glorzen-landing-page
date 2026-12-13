@@ -17,9 +17,88 @@ import {
   Copy,
   Check,
   ChevronRight,
-  ArrowUp
+  ArrowUp,
 } from 'lucide-react'
-import glorzenLogo from '../assets/glorzen-logo.png'
+import { GlorzenBrand } from './EditorialPrimitives'
+
+const SECTIONS = [
+  {
+    id: 'section-1',
+    label: '1. Introduction',
+    icon: Shield,
+    body: 'Glorzen respects user privacy and aims to protect personal information. We are committed to transparency in how we handle your data and ensuring your experience remains secure and private.',
+  },
+  {
+    id: 'section-2',
+    label: '2. Information We Collect',
+    icon: Database,
+    body: 'We collect only the necessary data required to provide a seamless social experience:',
+    bullets: [
+      'Account information (Email, UID)',
+      'Username and Display Name',
+      'Profile images and Bio',
+      'Content users choose to post (Feels)',
+      'Social graph (Followers/Following)',
+      'Interactions (Likes, Comments, Moods)',
+      'Device tokens for push notifications (where enabled)',
+    ],
+  },
+  {
+    id: 'section-3',
+    label: '3. How We Use Information',
+    icon: Cpu,
+    body: 'Your information is utilized strictly to facilitate core social functionality, authenticate your account, and enable real-time interactions.',
+    bullets: [
+      'Facilitate core social functionality',
+      'Authenticate and secure your account',
+      'Enable real-time interactions and notifications',
+      'Prevent abuse and maintain platform security',
+      'Continuously improve app features and stability',
+    ],
+  },
+  {
+    id: 'section-4',
+    label: '4. User Content',
+    icon: UserCheck,
+    body: 'Users maintain full control over the content they share. While Glorzen supports anonymity features, you are encouraged to avoid sharing highly sensitive or private information in public spaces.',
+  },
+  {
+    id: 'section-5',
+    label: '5. Firebase and Cloud Services',
+    icon: Cloud,
+    body: "Glorzen leverages industry-standard Firebase infrastructure for authentication, database storage, and file hosting. All data is handled according to Google's rigorous security standards.",
+  },
+  {
+    id: 'section-6',
+    label: '6. Notifications',
+    icon: Bell,
+    body: 'You may choose to receive notifications for activity related to your account. These can be toggled at any time within the app settings.',
+  },
+  {
+    id: 'section-7',
+    label: '7. Data Security',
+    icon: Lock,
+    body: 'We implement robust technical and organizational measures to safeguard your data. However, please note that no method of electronic transmission or storage is 100% secure.',
+  },
+  {
+    id: 'section-8',
+    label: '8. Account Deletion',
+    icon: Trash2,
+    body: 'You have the right to delete your account and associated data at any time. This process can be initiated directly from the Settings menu within the application.',
+  },
+  {
+    id: 'section-9',
+    label: "9. Children's Privacy",
+    icon: AlertCircle,
+    body: 'Glorzen is not intended for users under the age of 13. We do not knowingly collect personal information from individuals in this age group.',
+  },
+  {
+    id: 'section-10',
+    label: '10. Changes to This Policy',
+    icon: RefreshCw,
+    body: 'This Privacy Policy may be updated periodically. Significant changes will be communicated within the app, and the latest version will always be accessible here.',
+  },
+]
 
 export default function PrivacyPolicyPage() {
   const [copied, setCopied] = useState(false)
@@ -30,28 +109,14 @@ export default function PrivacyPolicyPage() {
     window.scrollTo(0, 0)
   }, [])
 
-  // Track active section for table of contents
   useEffect(() => {
+    const ids = [...SECTIONS.map((s) => s.id), 'section-11']
     const handleScroll = () => {
-      const sections = [
-        'section-1',
-        'section-2',
-        'section-3',
-        'section-4',
-        'section-5',
-        'section-6',
-        'section-7',
-        'section-8',
-        'section-9',
-        'section-10',
-        'section-11'
-      ]
-
       const scrollPos = window.scrollY + 200
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i])
+      for (let i = ids.length - 1; i >= 0; i--) {
+        const el = document.getElementById(ids[i])
         if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(sections[i])
+          setActiveSection(ids[i])
           break
         }
       }
@@ -77,28 +142,18 @@ export default function PrivacyPolicyPage() {
   }
 
   const navItems = [
-    { id: 'section-1', label: '1. Introduction', icon: Shield },
-    { id: 'section-2', label: '2. Information We Collect', icon: Database },
-    { id: 'section-3', label: '3. How We Use Information', icon: Cpu },
-    { id: 'section-4', label: '4. User Content', icon: UserCheck },
-    { id: 'section-5', label: '5. Firebase and Cloud Services', icon: Cloud },
-    { id: 'section-6', label: '6. Notifications', icon: Bell },
-    { id: 'section-7', label: '7. Data Security', icon: Lock },
-    { id: 'section-8', label: '8. Account Deletion', icon: Trash2 },
-    { id: 'section-9', label: '9. Children\'s Privacy', icon: AlertCircle },
-    { id: 'section-10', label: '10. Changes to This Policy', icon: RefreshCw },
-    { id: 'section-11', label: '11. Contact Us', icon: Mail }
+    ...SECTIONS.map((s) => ({ id: s.id, label: s.label, icon: s.icon })),
+    { id: 'section-11', label: '11. Contact Us', icon: Mail },
   ]
 
   return (
     <div
       style={{
         minHeight: '100vh',
-        background: 'var(--bg-dark)',
-        color: 'var(--text-primary)',
-        fontFamily: 'var(--font-body)',
+        backgroundColor: 'var(--bg-noir)',
+        color: 'var(--ink-bone)',
         position: 'relative',
-        overflowX: 'hidden'
+        overflowX: 'hidden',
       }}
     >
       {/* Sticky Top Navigation */}
@@ -107,11 +162,11 @@ export default function PrivacyPolicyPage() {
           position: 'sticky',
           top: 0,
           zIndex: 100,
-          background: 'rgba(10, 13, 20, 0.92)',
+          background: 'rgba(9, 9, 10, 0.92)',
           backdropFilter: 'blur(16px)',
           WebkitBackdropFilter: 'blur(16px)',
           borderBottom: '1px solid var(--border-subtle)',
-          padding: '0.85rem 0'
+          padding: '14px 0',
         }}
       >
         <div
@@ -120,53 +175,27 @@ export default function PrivacyPolicyPage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '1rem'
+            gap: '16px',
           }}
         >
-          {/* Brand & Home Link */}
-          <Link
-            to="/"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.75rem',
-              textDecoration: 'none'
-            }}
-          >
-            <img
-              src={glorzenLogo}
-              alt="Glorzen"
-              style={{
-                width: '34px',
-                height: '34px',
-                borderRadius: '8px',
-                objectFit: 'cover',
-                border: '1px solid rgba(255, 255, 255, 0.12)'
-              }}
-            />
-            <span
-              style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: '1.25rem',
-                fontWeight: 700,
-                color: 'var(--text-primary)',
-                letterSpacing: '-0.02em'
-              }}
-            >
-              Glorzen
-            </span>
+          <Link to="/" aria-label="Glorzen Home">
+            <GlorzenBrand size={32} fontSize="1.18rem" />
           </Link>
 
-          {/* Quick Actions */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span
-              className="badge"
+              className="privacy-doc-badge"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.35rem',
-                padding: '0.35rem 0.75rem',
-                fontSize: '0.72rem'
+                gap: '6px',
+                padding: '6px 12px',
+                borderRadius: '9999px',
+                fontSize: '12px',
+                fontWeight: 600,
+                background: 'var(--bg-surface)',
+                color: 'var(--ink-secondary)',
+                border: '1px solid var(--border-regular)',
               }}
             >
               <FileText size={12} />
@@ -176,16 +205,8 @@ export default function PrivacyPolicyPage() {
             <Link
               to="/"
               id="privacy-back-home-btn"
-              className="btn btn-secondary"
-              style={{
-                padding: '0.45rem 1rem',
-                fontSize: '0.85rem',
-                borderRadius: '9999px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                textDecoration: 'none'
-              }}
+              className="pill-btn pill-btn--outline"
+              style={{ minHeight: '38px', padding: '7px 16px', fontSize: '13.5px' }}
             >
               <ArrowLeft size={14} />
               <span>Back to Home</span>
@@ -194,81 +215,74 @@ export default function PrivacyPolicyPage() {
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main style={{ position: 'relative', zIndex: 1, padding: '3.5rem 0 5rem' }}>
-        <div className="container" style={{ maxWidth: '1180px' }}>
-          {/* Breadcrumb / Top Bar */}
+      {/* Main Content */}
+      <main style={{ position: 'relative', zIndex: 1, padding: '52px 0 84px' }}>
+        <div className="container">
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '0.5rem',
-              fontSize: '0.85rem',
-              color: '#94a3b8',
-              marginBottom: '1.5rem'
+              gap: '8px',
+              fontSize: '13.5px',
+              color: 'var(--ink-muted)',
+              marginBottom: '22px',
             }}
           >
-            <Link to="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>Home</Link>
+            <Link to="/">Home</Link>
             <ChevronRight size={14} />
-            <span style={{ color: '#c7d2fe', fontWeight: 500 }}>Privacy Policy</span>
+            <span style={{ color: 'var(--ink-white)', fontWeight: 600 }}>Privacy Policy</span>
           </div>
 
-          {/* Hero Header Card */}
+          {/* Hero Card */}
           <div
-            className="glass-card"
+            className="editorial-card"
             style={{
-              padding: 'clamp(2rem, 4vw, 3rem)',
-              borderRadius: '20px',
-              background: 'var(--bg-surface)',
-              border: '1px solid var(--border-accent)',
-              boxShadow: 'var(--shadow-md)',
-              marginBottom: '2.5rem',
-              position: 'relative'
+              padding: 'clamp(28px, 4vw, 48px)',
+              marginBottom: '40px',
             }}
           >
-            <div style={{ position: 'relative', zIndex: 1, maxWidth: '820px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
+            <div style={{ maxWidth: '820px' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  marginBottom: '16px',
+                  flexWrap: 'wrap',
+                }}
+              >
                 <span
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '0.4rem',
-                    background: 'rgba(99, 102, 241, 0.18)',
-                    color: '#a5b4fc',
-                    border: '1px solid rgba(99, 102, 241, 0.35)',
-                    padding: '0.35rem 0.85rem',
+                    gap: '6px',
+                    background: '#1c1c20',
+                    color: 'var(--ink-bone)',
+                    border: '1px solid var(--border-regular)',
+                    padding: '5px 13px',
                     borderRadius: '9999px',
-                    fontSize: '0.75rem',
+                    fontSize: '12px',
                     fontWeight: 700,
                     textTransform: 'uppercase',
-                    letterSpacing: '0.06em'
+                    letterSpacing: '0.07em',
                   }}
                 >
-                  <Shield size={13} style={{ color: '#818cf8' }} />
+                  <Shield size={13} />
                   Official Policy
                 </span>
-                <span
-                  style={{
-                    fontSize: '0.82rem',
-                    color: '#94a3b8',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.35rem'
-                  }}
-                >
+                <span style={{ fontSize: '13px', color: 'var(--ink-muted)' }}>
                   11 Numbered Sections &bull; Native Legal Document
                 </span>
               </div>
 
               <h1
+                className="font-editorial"
                 style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontSize: 'clamp(2.2rem, 5vw, 3.4rem)',
-                  fontWeight: 800,
-                  color: '#ffffff',
-                  marginBottom: '1rem',
-                  lineHeight: 1.15,
-                  letterSpacing: '-0.025em'
+                  fontSize: 'clamp(40px, 5.2vw, 62px)',
+                  lineHeight: 1.08,
+                  letterSpacing: '-0.035em',
+                  color: 'var(--ink-white)',
+                  marginBottom: '18px',
                 }}
               >
                 Privacy Policy
@@ -278,156 +292,150 @@ export default function PrivacyPolicyPage() {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.6rem',
-                  padding: '0.5rem 1rem',
+                  gap: '10px',
+                  padding: '8px 16px',
                   borderRadius: '12px',
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  color: '#e2e8f0',
-                  fontSize: '0.95rem',
+                  background: '#19191d',
+                  border: '1px solid var(--border-regular)',
+                  color: 'var(--ink-bone)',
+                  fontSize: '14.5px',
                   fontWeight: 600,
-                  marginBottom: '1.25rem'
+                  marginBottom: '18px',
                 }}
               >
-                <span style={{ color: '#818cf8', fontWeight: 700 }}>Last updated</span>
+                <span style={{ color: 'var(--ink-muted)', fontWeight: 700 }}>Last updated</span>
                 <span>August 07, 2026</span>
               </div>
 
-              <p style={{ color: '#94a3b8', fontSize: '1rem', lineHeight: 1.7, margin: 0 }}>
-                This is the native legal privacy document for the Glorzen platform and mobile applications. Below are the 11 complete sections outlining our data handling, cloud services, and user rights.
+              <p style={{ color: 'var(--ink-secondary)', fontSize: '16px', lineHeight: 1.7 }}>
+                This is the native legal privacy document for the Glorzen platform and mobile
+                applications. Below are the 11 complete sections outlining our data handling, cloud
+                services, and user rights.
               </p>
             </div>
           </div>
 
-          {/* Quick Jump Mobile Navigation (Horizontal Scrollable Pills) */}
+          {/* Mobile TOC */}
           <div
             className="mobile-toc-bar"
             style={{
-              marginBottom: '2rem',
+              marginBottom: '26px',
               display: 'none',
               overflowX: 'auto',
-              paddingBottom: '0.5rem',
+              paddingBottom: '8px',
               whiteSpace: 'nowrap',
-              gap: '0.5rem'
+              gap: '8px',
             }}
           >
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                style={{
-                  padding: '0.45rem 0.85rem',
-                  borderRadius: '9999px',
-                  fontSize: '0.78rem',
-                  fontWeight: 600,
-                  background: activeSection === item.id ? 'rgba(99, 102, 241, 0.25)' : 'rgba(255, 255, 255, 0.05)',
-                  color: activeSection === item.id ? '#ffffff' : '#94a3b8',
-                  border: `1px solid ${activeSection === item.id ? 'rgba(99, 102, 241, 0.5)' : 'rgba(255, 255, 255, 0.08)'}`,
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                {item.label}
-              </button>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.id)}
+                  style={{
+                    padding: '8px 14px',
+                    borderRadius: '9999px',
+                    fontSize: '12.5px',
+                    fontWeight: 600,
+                    background: isActive ? 'var(--ground-paper)' : 'var(--bg-surface)',
+                    color: isActive ? '#080808' : 'var(--ink-secondary)',
+                    border: `1px solid ${isActive ? 'rgba(139, 92, 246, 0.55)' : 'var(--border-subtle)'}`,
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {item.label}
+                </button>
+              )
+            })}
           </div>
 
-          {/* Main Layout Grid: Desktop TOC Sidebar + Content */}
+          {/* Desktop Layout */}
           <div
+            className="privacy-layout-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: '280px 1fr',
-              gap: '2.5rem',
-              alignItems: 'start'
+              gap: '38px',
+              alignItems: 'start',
             }}
-            className="privacy-layout-grid"
           >
-            {/* Desktop Table of Contents Sidebar */}
+            {/* Sidebar TOC */}
             <aside
-              className="privacy-sidebar"
+              className="privacy-sidebar editorial-card"
               style={{
                 position: 'sticky',
                 top: '90px',
-                background: 'rgba(15, 23, 42, 0.65)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '20px',
-                padding: '1.5rem',
-                boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)'
+                padding: '22px',
               }}
             >
               <div
                 style={{
-                  fontSize: '0.78rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   textTransform: 'uppercase',
-                  letterSpacing: '0.08em',
-                  color: '#818cf8',
-                  marginBottom: '1rem',
+                  letterSpacing: '0.09em',
+                  color: 'var(--ink-muted)',
+                  marginBottom: '16px',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'space-between'
+                  justifyContent: 'space-between',
                 }}
               >
                 <span>Table of Contents</span>
                 <span
                   style={{
-                    background: 'rgba(99, 102, 241, 0.15)',
-                    padding: '0.15rem 0.45rem',
+                    background: '#1e1e23',
+                    padding: '2px 8px',
                     borderRadius: '6px',
-                    fontSize: '0.7rem'
+                    fontSize: '11px',
+                    color: 'var(--ink-bone)',
                   }}
                 >
                   11
                 </span>
               </div>
 
-              <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+              <nav style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                 {navItems.map((item) => {
                   const isActive = activeSection === item.id
                   const Icon = item.icon
                   return (
                     <button
                       key={item.id}
+                      type="button"
                       onClick={() => scrollToSection(item.id)}
                       style={{
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '0.65rem',
-                        padding: '0.6rem 0.75rem',
+                        gap: '10px',
+                        padding: '9px 11px',
                         borderRadius: '10px',
-                        background: isActive ? 'rgba(99, 102, 241, 0.18)' : 'transparent',
-                        border: `1px solid ${isActive ? 'rgba(99, 102, 241, 0.35)' : 'transparent'}`,
-                        color: isActive ? '#ffffff' : '#94a3b8',
-                        fontSize: '0.82rem',
-                        fontWeight: isActive ? 600 : 500,
+                        background: isActive ? '#1f1f24' : 'transparent',
+                        border: `1px solid ${isActive ? 'rgba(139, 92, 246, 0.45)' : 'transparent'}`,
+                        color: isActive ? 'var(--ink-white)' : 'var(--ink-secondary)',
+                        fontSize: '13px',
+                        fontWeight: isActive ? 600 : 400,
                         textAlign: 'left',
-                        cursor: 'pointer',
-                        transition: 'all 0.18s ease',
-                        width: '100%'
-                      }}
-                      onMouseEnter={(e) => {
-                        if (!isActive) {
-                          e.currentTarget.style.color = '#e2e8f0'
-                          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.04)'
-                        }
-                      }}
-                      onMouseLeave={(e) => {
-                        if (!isActive) {
-                          e.currentTarget.style.color = '#94a3b8'
-                          e.currentTarget.style.background = 'transparent'
-                        }
+                        width: '100%',
+                        transition: 'all 160ms ease',
                       }}
                     >
                       <Icon
                         size={14}
                         style={{
-                          color: isActive ? '#818cf8' : '#64748b',
-                          flexShrink: 0
+                          color: isActive ? 'var(--brand-purple)' : 'var(--ink-muted)',
+                          flexShrink: 0,
                         }}
                       />
-                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <span
+                        style={{
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
                         {item.label}
                       </span>
                     </button>
@@ -437,24 +445,24 @@ export default function PrivacyPolicyPage() {
 
               <div
                 style={{
-                  marginTop: '1.5rem',
-                  paddingTop: '1.25rem',
-                  borderTop: '1px solid rgba(255, 255, 255, 0.06)'
+                  marginTop: '20px',
+                  paddingTop: '16px',
+                  borderTop: '1px solid var(--border-subtle)',
                 }}
               >
-                <div style={{ fontSize: '0.78rem', color: '#64748b', marginBottom: '0.6rem' }}>
+                <div style={{ fontSize: '12.5px', color: 'var(--ink-muted)', marginBottom: '6px' }}>
                   Have questions?
                 </div>
                 <a
                   href="mailto:team.glorzen@gmail.com"
+                  className="editorial-link"
                   style={{
-                    fontSize: '0.8rem',
-                    color: '#818cf8',
-                    textDecoration: 'none',
-                    display: 'flex',
+                    fontSize: '13px',
+                    color: 'var(--ink-white)',
+                    display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '0.4rem',
-                    fontWeight: 600
+                    gap: '6px',
+                    fontWeight: 600,
                   }}
                 >
                   <Mail size={13} />
@@ -463,652 +471,142 @@ export default function PrivacyPolicyPage() {
               </div>
             </aside>
 
-            {/* Privacy Policy 11 Sections Stream */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-
-              {/* 1. Introduction */}
-              <article
-                id="section-1"
-                className="glass-card"
-                style={{
-                  padding: 'clamp(1.75rem, 3vw, 2.25rem)',
-                  borderRadius: '20px',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.09)',
-                  scrollMarginTop: '100px',
-                  transition: 'border-color 0.25s ease'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div
+            {/* Sections Stream */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+              {SECTIONS.map((sec) => {
+                const Icon = sec.icon
+                return (
+                  <article
+                    key={sec.id}
+                    id={sec.id}
+                    className="editorial-card"
                     style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'rgba(99, 102, 241, 0.15)',
-                      border: '1px solid rgba(99, 102, 241, 0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#818cf8',
-                      flexShrink: 0
+                      padding: 'clamp(24px, 3vw, 34px)',
+                      scrollMarginTop: '96px',
                     }}
                   >
-                    <Shield size={19} />
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.25rem, 2.5vw, 1.45rem)',
-                      fontWeight: 700,
-                      color: '#ffffff',
-                      margin: 0
-                    }}
-                  >
-                    1. Introduction
-                  </h2>
-                </div>
-                <p
-                  style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.8,
-                    color: '#cbd5e1',
-                    margin: 0
-                  }}
-                >
-                  Glorzen respects user privacy and aims to protect personal information. We are committed to transparency in how we handle your data and ensuring your experience remains secure and private.
-                </p>
-              </article>
-
-              {/* 2. Information We Collect */}
-              <article
-                id="section-2"
-                className="glass-card"
-                style={{
-                  padding: 'clamp(1.75rem, 3vw, 2.25rem)',
-                  borderRadius: '20px',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.09)',
-                  scrollMarginTop: '100px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'rgba(56, 189, 248, 0.15)',
-                      border: '1px solid rgba(56, 189, 248, 0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#38bdf8',
-                      flexShrink: 0
-                    }}
-                  >
-                    <Database size={19} />
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.25rem, 2.5vw, 1.45rem)',
-                      fontWeight: 700,
-                      color: '#ffffff',
-                      margin: 0
-                    }}
-                  >
-                    2. Information We Collect
-                  </h2>
-                </div>
-                <p
-                  style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.8,
-                    color: '#cbd5e1',
-                    marginBottom: '1.25rem'
-                  }}
-                >
-                  We collect only the necessary data required to provide a seamless social experience:
-                </p>
-                <ul
-                  style={{
-                    listStyle: 'none',
-                    padding: 0,
-                    margin: 0,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.75rem'
-                  }}
-                >
-                  {[
-                    'Account information (Email, UID)',
-                    'Username and Display Name',
-                    'Profile images and Bio',
-                    'Content users choose to post (Feels)',
-                    'Social graph (Followers/Following)',
-                    'Interactions (Likes, Comments, Moods)',
-                    'Device tokens for push notifications (where enabled)'
-                  ].map((item, idx) => (
-                    <li
-                      key={idx}
+                    <div
                       style={{
                         display: 'flex',
-                        alignItems: 'baseline',
-                        gap: '0.75rem',
-                        fontSize: '0.98rem',
-                        lineHeight: 1.6,
-                        color: '#cbd5e1'
+                        alignItems: 'center',
+                        gap: '14px',
+                        marginBottom: '14px',
                       }}
                     >
-                      <span
+                      <div
                         style={{
-                          width: '6px',
-                          height: '6px',
-                          borderRadius: '50%',
-                          background: 'var(--accent-primary-light)',
+                          width: '40px',
+                          height: '40px',
+                          borderRadius: '10px',
+                          background: '#1c1c20',
+                          border: '1px solid var(--border-regular)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: 'var(--ink-bone)',
                           flexShrink: 0,
-                          transform: 'translateY(-2px)'
                         }}
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                      >
+                        <Icon size={18} />
+                      </div>
+                      <h2
+                        style={{
+                          fontSize: 'clamp(19px, 2.2vw, 22px)',
+                          fontWeight: 700,
+                          color: 'var(--ink-white)',
+                        }}
+                      >
+                        {sec.label}
+                      </h2>
+                    </div>
 
-              {/* 3. How We Use Information */}
-              <article
-                id="section-3"
-                className="glass-card"
-                style={{
-                  padding: 'clamp(1.75rem, 3vw, 2.25rem)',
-                  borderRadius: '20px',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.09)',
-                  scrollMarginTop: '100px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'rgba(139, 92, 246, 0.15)',
-                      border: '1px solid rgba(139, 92, 246, 0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#a78bfa',
-                      flexShrink: 0
-                    }}
-                  >
-                    <Cpu size={19} />
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.25rem, 2.5vw, 1.45rem)',
-                      fontWeight: 700,
-                      color: '#ffffff',
-                      margin: 0
-                    }}
-                  >
-                    3. How We Use Information
-                  </h2>
-                </div>
-                <p
-                  style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.8,
-                    color: '#cbd5e1',
-                    marginBottom: '1.25rem'
-                  }}
-                >
-                  Your information is utilized strictly to facilitate core social functionality, authenticate your account, and enable real-time interactions.
-                </p>
-                <ul
-                  style={{
-                    listStyle: 'none',
-                    padding: 0,
-                    margin: 0,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.75rem'
-                  }}
-                >
-                  {[
-                    'Facilitate core social functionality',
-                    'Authenticate and secure your account',
-                    'Enable real-time interactions and notifications',
-                    'Prevent abuse and maintain platform security',
-                    'Continuously improve app features and stability'
-                  ].map((item, idx) => (
-                    <li
-                      key={idx}
+                    <p
                       style={{
-                        display: 'flex',
-                        alignItems: 'baseline',
-                        gap: '0.75rem',
-                        fontSize: '0.98rem',
-                        lineHeight: 1.6,
-                        color: '#cbd5e1'
+                        fontSize: '15.5px',
+                        lineHeight: 1.75,
+                        color: 'var(--ink-secondary)',
+                        marginBottom: sec.bullets ? '16px' : 0,
                       }}
                     >
-                      <span
+                      {sec.body}
+                    </p>
+
+                    {sec.bullets && (
+                      <ul
                         style={{
-                          width: '6px',
-                          height: '6px',
-                          borderRadius: '50%',
-                          background: 'var(--accent-rose)',
-                          flexShrink: 0,
-                          transform: 'translateY(-2px)'
+                          listStyle: 'none',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '10px',
                         }}
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-
-              {/* 4. User Content */}
-              <article
-                id="section-4"
-                className="glass-card"
-                style={{
-                  padding: 'clamp(1.75rem, 3vw, 2.25rem)',
-                  borderRadius: '20px',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.09)',
-                  scrollMarginTop: '100px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'rgba(236, 72, 153, 0.15)',
-                      border: '1px solid rgba(236, 72, 153, 0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#f472b6',
-                      flexShrink: 0
-                    }}
-                  >
-                    <UserCheck size={19} />
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.25rem, 2.5vw, 1.45rem)',
-                      fontWeight: 700,
-                      color: '#ffffff',
-                      margin: 0
-                    }}
-                  >
-                    4. User Content
-                  </h2>
-                </div>
-                <p
-                  style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.8,
-                    color: '#cbd5e1',
-                    margin: 0
-                  }}
-                >
-                  Users maintain full control over the content they share. While Glorzen supports anonymity features, you are encouraged to avoid sharing highly sensitive or private information in public spaces.
-                </p>
-              </article>
-
-              {/* 5. Firebase and Cloud Services */}
-              <article
-                id="section-5"
-                className="glass-card"
-                style={{
-                  padding: 'clamp(1.75rem, 3vw, 2.25rem)',
-                  borderRadius: '20px',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.09)',
-                  scrollMarginTop: '100px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'rgba(245, 158, 11, 0.15)',
-                      border: '1px solid rgba(245, 158, 11, 0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#fbbf24',
-                      flexShrink: 0
-                    }}
-                  >
-                    <Cloud size={19} />
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.25rem, 2.5vw, 1.45rem)',
-                      fontWeight: 700,
-                      color: '#ffffff',
-                      margin: 0
-                    }}
-                  >
-                    5. Firebase and Cloud Services
-                  </h2>
-                </div>
-                <p
-                  style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.8,
-                    color: '#cbd5e1',
-                    margin: 0
-                  }}
-                >
-                  Glorzen leverages industry-standard Firebase infrastructure for authentication, database storage, and file hosting. All data is handled according to Google's rigorous security standards.
-                </p>
-              </article>
-
-              {/* 6. Notifications */}
-              <article
-                id="section-6"
-                className="glass-card"
-                style={{
-                  padding: 'clamp(1.75rem, 3vw, 2.25rem)',
-                  borderRadius: '20px',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.09)',
-                  scrollMarginTop: '100px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'rgba(99, 102, 241, 0.15)',
-                      border: '1px solid rgba(99, 102, 241, 0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#818cf8',
-                      flexShrink: 0
-                    }}
-                  >
-                    <Bell size={19} />
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.25rem, 2.5vw, 1.45rem)',
-                      fontWeight: 700,
-                      color: '#ffffff',
-                      margin: 0
-                    }}
-                  >
-                    6. Notifications
-                  </h2>
-                </div>
-                <p
-                  style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.8,
-                    color: '#cbd5e1',
-                    margin: 0
-                  }}
-                >
-                  You may choose to receive notifications for activity related to your account. These can be toggled at any time within the app settings.
-                </p>
-              </article>
-
-              {/* 7. Data Security */}
-              <article
-                id="section-7"
-                className="glass-card"
-                style={{
-                  padding: 'clamp(1.75rem, 3vw, 2.25rem)',
-                  borderRadius: '20px',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.09)',
-                  scrollMarginTop: '100px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'rgba(16, 185, 129, 0.15)',
-                      border: '1px solid rgba(16, 185, 129, 0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#34d399',
-                      flexShrink: 0
-                    }}
-                  >
-                    <Lock size={19} />
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.25rem, 2.5vw, 1.45rem)',
-                      fontWeight: 700,
-                      color: '#ffffff',
-                      margin: 0
-                    }}
-                  >
-                    7. Data Security
-                  </h2>
-                </div>
-                <p
-                  style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.8,
-                    color: '#cbd5e1',
-                    margin: 0
-                  }}
-                >
-                  We implement robust technical and organizational measures to safeguard your data. However, please note that no method of electronic transmission or storage is 100% secure.
-                </p>
-              </article>
-
-              {/* 8. Account Deletion */}
-              <article
-                id="section-8"
-                className="glass-card"
-                style={{
-                  padding: 'clamp(1.75rem, 3vw, 2.25rem)',
-                  borderRadius: '20px',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.09)',
-                  scrollMarginTop: '100px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'rgba(239, 68, 68, 0.15)',
-                      border: '1px solid rgba(239, 68, 68, 0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#f87171',
-                      flexShrink: 0
-                    }}
-                  >
-                    <Trash2 size={19} />
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.25rem, 2.5vw, 1.45rem)',
-                      fontWeight: 700,
-                      color: '#ffffff',
-                      margin: 0
-                    }}
-                  >
-                    8. Account Deletion
-                  </h2>
-                </div>
-                <p
-                  style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.8,
-                    color: '#cbd5e1',
-                    margin: 0
-                  }}
-                >
-                  You have the right to delete your account and associated data at any time. This process can be initiated directly from the Settings menu within the application.
-                </p>
-              </article>
-
-              {/* 9. Children's Privacy */}
-              <article
-                id="section-9"
-                className="glass-card"
-                style={{
-                  padding: 'clamp(1.75rem, 3vw, 2.25rem)',
-                  borderRadius: '20px',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.09)',
-                  scrollMarginTop: '100px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'rgba(245, 158, 11, 0.15)',
-                      border: '1px solid rgba(245, 158, 11, 0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#fbbf24',
-                      flexShrink: 0
-                    }}
-                  >
-                    <AlertCircle size={19} />
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.25rem, 2.5vw, 1.45rem)',
-                      fontWeight: 700,
-                      color: '#ffffff',
-                      margin: 0
-                    }}
-                  >
-                    9. Children's Privacy
-                  </h2>
-                </div>
-                <p
-                  style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.8,
-                    color: '#cbd5e1',
-                    margin: 0
-                  }}
-                >
-                  Glorzen is not intended for users under the age of 13. We do not knowingly collect personal information from individuals in this age group.
-                </p>
-              </article>
-
-              {/* 10. Changes to This Policy */}
-              <article
-                id="section-10"
-                className="glass-card"
-                style={{
-                  padding: 'clamp(1.75rem, 3vw, 2.25rem)',
-                  borderRadius: '20px',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.09)',
-                  scrollMarginTop: '100px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'rgba(56, 189, 248, 0.15)',
-                      border: '1px solid rgba(56, 189, 248, 0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#38bdf8',
-                      flexShrink: 0
-                    }}
-                  >
-                    <RefreshCw size={19} />
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(1.25rem, 2.5vw, 1.45rem)',
-                      fontWeight: 700,
-                      color: '#ffffff',
-                      margin: 0
-                    }}
-                  >
-                    10. Changes to This Policy
-                  </h2>
-                </div>
-                <p
-                  style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.8,
-                    color: '#cbd5e1',
-                    margin: 0
-                  }}
-                >
-                  This Privacy Policy may be updated periodically. Significant changes will be communicated within the app, and the latest version will always be accessible here.
-                </p>
-              </article>
+                      >
+                        {sec.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '12px',
+                              fontSize: '15px',
+                              color: 'var(--ink-bone)',
+                            }}
+                          >
+                            <span
+                              style={{
+                                width: '5px',
+                                height: '5px',
+                                borderRadius: '50%',
+                                background: 'var(--ink-muted)',
+                                flexShrink: 0,
+                              }}
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </article>
+                )
+              })}
 
               {/* 11. Contact Us */}
               <article
                 id="section-11"
-                className="glass-card"
+                className="editorial-card"
                 style={{
-                  padding: 'clamp(1.75rem, 3vw, 2.5rem)',
-                  borderRadius: '24px',
-                  background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(20, 30, 55, 0.85) 100%)',
-                  border: '1px solid rgba(99, 102, 241, 0.3)',
-                  boxShadow: '0 8px 30px rgba(0, 0, 0, 0.35)',
-                  scrollMarginTop: '100px'
+                  padding: 'clamp(24px, 3vw, 36px)',
+                  scrollMarginTop: '96px',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '14px',
+                    marginBottom: '14px',
+                  }}
+                >
                   <div
                     style={{
-                      width: '38px',
-                      height: '38px',
+                      width: '40px',
+                      height: '40px',
                       borderRadius: '10px',
-                      background: 'rgba(99, 102, 241, 0.2)',
-                      border: '1px solid rgba(99, 102, 241, 0.4)',
+                      background: '#1c1c20',
+                      border: '1px solid var(--border-regular)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#818cf8',
-                      flexShrink: 0
+                      color: 'var(--ink-bone)',
+                      flexShrink: 0,
                     }}
                   >
-                    <Mail size={19} />
+                    <Mail size={18} />
                   </div>
                   <h2
                     style={{
-                      fontSize: 'clamp(1.25rem, 2.5vw, 1.45rem)',
+                      fontSize: 'clamp(19px, 2.2vw, 22px)',
                       fontWeight: 700,
-                      color: '#ffffff',
-                      margin: 0
+                      color: 'var(--ink-white)',
                     }}
                   >
                     11. Contact Us
@@ -1117,94 +615,84 @@ export default function PrivacyPolicyPage() {
 
                 <p
                   style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.8,
-                    color: '#cbd5e1',
-                    marginBottom: '1.5rem'
+                    fontSize: '15.5px',
+                    lineHeight: 1.75,
+                    color: 'var(--ink-secondary)',
+                    marginBottom: '22px',
                   }}
                 >
-                  If you have any questions regarding this policy, please reach out to our support team.
+                  If you have any questions regarding this policy, please reach out to our support
+                  team.
                 </p>
 
-                {/* Dedicated Interactive Email Card */}
                 <div
                   style={{
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     flexWrap: 'wrap',
-                    gap: '1rem',
-                    padding: '1.25rem 1.5rem',
+                    gap: '16px',
+                    padding: '20px 22px',
                     borderRadius: '16px',
-                    background: 'rgba(99, 102, 241, 0.08)',
-                    border: '1px solid rgba(99, 102, 241, 0.25)'
+                    background: '#19191d',
+                    border: '1px solid var(--border-regular)',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                     <div
                       style={{
                         width: '42px',
                         height: '42px',
                         borderRadius: '12px',
-                        background: 'rgba(99, 102, 241, 0.18)',
+                        background: '#222227',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#a5b4fc'
+                        color: 'var(--ink-bone)',
                       }}
                     >
-                      <Mail size={20} />
+                      <Mail size={19} />
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.78rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                      <div
+                        style={{
+                          fontSize: '11.5px',
+                          color: 'var(--ink-muted)',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.06em',
+                        }}
+                      >
                         Official Support Email
                       </div>
                       <a
                         href="mailto:team.glorzen@gmail.com"
                         id="privacy-contact-email-link"
                         style={{
-                          fontSize: '1.05rem',
+                          fontSize: '16.5px',
                           fontWeight: 700,
-                          color: '#818cf8',
-                          textDecoration: 'none',
-                          transition: 'color 0.2s ease'
+                          color: 'var(--ink-white)',
                         }}
-                        onMouseEnter={(e) => (e.currentTarget.style.color = '#c7d2fe')}
-                        onMouseLeave={(e) => (e.currentTarget.style.color = '#818cf8')}
                       >
                         team.glorzen@gmail.com
                       </a>
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                     <button
+                      type="button"
                       onClick={copyEmail}
                       id="privacy-copy-email-btn"
-                      className="btn btn-secondary"
-                      style={{
-                        padding: '0.55rem 1rem',
-                        fontSize: '0.82rem',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.45rem'
-                      }}
-                      title="Copy email to clipboard"
+                      className="pill-btn pill-btn--outline"
+                      style={{ minHeight: '40px', padding: '8px 16px', fontSize: '13px' }}
                     >
-                      {copied ? <Check size={14} style={{ color: '#10b981' }} /> : <Copy size={14} />}
+                      {copied ? <Check size={14} /> : <Copy size={14} />}
                       <span>{copied ? 'Copied!' : 'Copy Email'}</span>
                     </button>
                     <a
                       href="mailto:team.glorzen@gmail.com"
-                      className="btn btn-primary"
-                      style={{
-                        padding: '0.55rem 1.2rem',
-                        fontSize: '0.82rem',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.45rem',
-                        textDecoration: 'none'
-                      }}
+                      className="pill-btn pill-btn--brand"
+                      style={{ minHeight: '40px', padding: '8px 18px', fontSize: '13px' }}
                     >
                       <Mail size={14} />
                       <span>Send Email</span>
@@ -1213,120 +701,96 @@ export default function PrivacyPolicyPage() {
                 </div>
               </article>
 
-              {/* Back to Top Quick Action */}
-              <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '8px' }}>
                 <button
+                  type="button"
                   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                  className="btn btn-secondary"
-                  style={{
-                    padding: '0.5rem 1.1rem',
-                    fontSize: '0.82rem',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.45rem'
-                  }}
+                  className="pill-btn pill-btn--outline"
+                  style={{ minHeight: '40px', padding: '8px 18px', fontSize: '13px' }}
                 >
                   <ArrowUp size={14} />
                   <span>Back to top</span>
                 </button>
               </div>
-
             </div>
           </div>
         </div>
       </main>
 
-      {/* FOOTER CONTENT AS SPECIFIED */}
+      {/* Footer */}
       <footer
         style={{
-          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-          background: 'rgba(7, 9, 14, 0.96)',
-          padding: '3.5rem 0 2.5rem',
-          position: 'relative',
-          zIndex: 1
+          borderTop: '1px solid var(--border-subtle)',
+          backgroundColor: 'var(--bg-obsidian)',
+          padding: '52px 0 38px',
         }}
       >
-        <div className="container" style={{ maxWidth: '1180px', textAlign: 'center' }}>
-          {/* Exact Required Footer Block */}
+        <div className="container" style={{ textAlign: 'center' }}>
           <div
+            className="editorial-card"
             style={{
-              maxWidth: '680px',
+              maxWidth: '640px',
               margin: '0 auto',
-              padding: '2rem 1.5rem',
-              borderRadius: '20px',
-              background: 'rgba(15, 23, 42, 0.5)',
-              border: '1px solid rgba(255, 255, 255, 0.07)',
-              boxShadow: '0 8px 30px rgba(0, 0, 0, 0.25)'
+              padding: '28px 24px',
             }}
           >
             <div
+              className="font-editorial"
               style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: '1.6rem',
-                fontWeight: 800,
-                color: '#ffffff',
-                letterSpacing: '-0.02em',
-                marginBottom: '0.5rem'
+                fontSize: '28px',
+                color: 'var(--ink-white)',
+                letterSpacing: '0.02em',
+                marginBottom: '6px',
               }}
             >
               GLORZEN
             </div>
-
             <div
               style={{
-                fontSize: '0.95rem',
-                color: '#818cf8',
+                fontSize: '14.5px',
+                color: 'var(--ink-bone)',
                 fontWeight: 600,
-                marginBottom: '0.6rem',
-                letterSpacing: '0.02em'
+                marginBottom: '6px',
               }}
             >
-              Privacy & Safety • Native Legal Document
+              Privacy &amp; Safety &bull; Native Legal Document
             </div>
-
-            <div
-              style={{
-                fontSize: '0.85rem',
-                color: '#94a3b8'
-              }}
-            >
+            <div style={{ fontSize: '13px', color: 'var(--ink-muted)' }}>
               Last updated August 07, 2026
             </div>
           </div>
 
-          {/* Navigation Links in Footer */}
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               flexWrap: 'wrap',
-              gap: '1.5rem',
-              marginTop: '2rem',
-              fontSize: '0.85rem',
-              color: '#64748b'
+              gap: '20px',
+              marginTop: '28px',
+              fontSize: '13.5px',
+              color: 'var(--ink-muted)',
             }}
           >
-            <Link to="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>
+            <Link to="/" className="editorial-link">
               Home
             </Link>
             <span>&bull;</span>
-            <Link to="/developer" style={{ color: '#94a3b8', textDecoration: 'none' }}>
+            <Link to="/developer" className="editorial-link">
               Meet the Developer
             </Link>
             <span>&bull;</span>
-            <a href="mailto:team.glorzen@gmail.com" style={{ color: '#94a3b8', textDecoration: 'none' }}>
+            <a href="mailto:team.glorzen@gmail.com" className="editorial-link">
               team.glorzen@gmail.com
             </a>
             <span>&bull;</span>
-            <span>© 2026 Glorzen. All rights reserved.</span>
+            <span>&copy; 2026 Glorzen. All rights reserved.</span>
           </div>
         </div>
       </footer>
 
-      {/* Responsive Styles for Sidebar & Layout */}
       <style>{`
-        @media (max-width: 900px) {
+        @media (max-width: 920px) {
           .privacy-layout-grid {
             grid-template-columns: 1fr !important;
           }
@@ -1335,6 +799,11 @@ export default function PrivacyPolicyPage() {
           }
           .mobile-toc-bar {
             display: flex !important;
+          }
+        }
+        @media (max-width: 600px) {
+          .privacy-doc-badge {
+            display: none !important;
           }
         }
       `}</style>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { Send, AlertCircle, Check, Mail, Lightbulb } from 'lucide-react'
+import { Send, AlertCircle, Check, Mail } from 'lucide-react'
+import { ChapterHeader } from './EditorialPrimitives'
 
 export default function SuggestionSection() {
   const [suggestion, setSuggestion] = useState('')
@@ -33,36 +34,43 @@ export default function SuggestionSection() {
   }
 
   return (
-    <section id="suggestion" className="section-spacing" style={{ position: 'relative', background: 'var(--bg-surface-subtle)' }}>
+    <section id="suggestion" className="chapter-section">
       <div className="container">
+        <ChapterHeader
+          label="COMMUNITY FEEDBACK"
+          compact={true}
+          statementPrimary="Your story deserves a place."
+          statementMuted="Have an idea for Glorzen? Shape the platform with us."
+          body="We are building Glorzen alongside our community. Share feature ideas, aesthetic thoughts, or questions directly with our core team."
+        />
+
         <div
-          className="glass-card"
+          className="editorial-card"
           style={{
-            maxWidth: '800px',
-            margin: '0 auto',
-            borderRadius: '20px',
-            padding: '3rem 2rem',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-regular)'
+            marginTop: '52px',
+            maxWidth: '820px',
+            padding: 'clamp(28px, 4vw, 44px)',
           }}
         >
-          <div style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto 2rem auto' }}>
-            <div className="glass-pill" style={{ marginBottom: '0.9rem' }}>
-              <Lightbulb size={14} style={{ color: 'var(--accent-amber-light)' }} />
-              <span>Community Feedback</span>
-            </div>
-            <h2 style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.4rem)', fontWeight: 800, marginBottom: '0.65rem' }}>
-              Have an Idea for <span className="gradient-text">Glorzen?</span>
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-              We are building Glorzen alongside our community. Share feature ideas, aesthetic thoughts, or questions with our core team.
-            </p>
-          </div>
+          <form onSubmit={handleSendSuggestion}>
+            <label
+              htmlFor="glorzen-suggestion-input"
+              style={{
+                display: 'block',
+                fontSize: '12.5px',
+                fontWeight: 700,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                color: 'var(--ink-muted)',
+                marginBottom: '12px',
+              }}
+            >
+              Your Suggestion or Idea
+            </label>
 
-          {/* Form */}
-          <form onSubmit={handleSendSuggestion} style={{ maxWidth: '640px', margin: '0 auto' }}>
-            <div style={{ position: 'relative', marginBottom: '1.25rem' }}>
+            <div style={{ marginBottom: '20px' }}>
               <textarea
+                id="glorzen-suggestion-input"
                 value={suggestion}
                 onChange={(e) => {
                   setSuggestion(e.target.value)
@@ -72,30 +80,31 @@ export default function SuggestionSection() {
                 rows={4}
                 style={{
                   width: '100%',
-                  padding: '1rem 1.25rem',
-                  borderRadius: '14px',
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: errorMessage ? '1px solid #ef4444' : '1px solid var(--border-regular)',
-                  color: '#ffffff',
-                  fontSize: '0.95rem',
+                  padding: '16px 20px',
+                  borderRadius: '16px',
+                  background: '#0d0d0f',
+                  border: errorMessage
+                    ? '1.5px solid #ef4444'
+                    : '1px solid var(--border-regular)',
+                  color: 'var(--ink-white)',
+                  fontSize: '15.5px',
+                  lineHeight: 1.6,
                   outline: 'none',
                   resize: 'vertical',
-                  transition: 'border-color var(--transition-fast)'
+                  transition: 'border-color 180ms ease',
                 }}
               />
 
-              {/* Inline Error Message */}
               {errorMessage && (
                 <div
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.4rem',
+                    gap: '6px',
                     color: '#f87171',
-                    fontSize: '0.84rem',
-                    fontWeight: 500,
-                    marginTop: '0.45rem',
-                    paddingLeft: '0.2rem'
+                    fontSize: '13.5px',
+                    fontWeight: 600,
+                    marginTop: '8px',
                   }}
                 >
                   <AlertCircle size={15} />
@@ -109,39 +118,29 @@ export default function SuggestionSection() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                gap: '1rem',
-                flexWrap: 'wrap'
+                gap: '16px',
+                flexWrap: 'wrap',
               }}
             >
-              {/* Copy Email Button */}
               <button
                 type="button"
                 onClick={handleCopyEmail}
+                className="pill-btn pill-btn--outline"
                 style={{
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid var(--border-regular)',
-                  borderRadius: '10px',
-                  padding: '0.6rem 0.95rem',
-                  color: copied ? '#10b981' : 'var(--text-secondary)',
-                  fontSize: '0.84rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  transition: 'all var(--transition-fast)'
+                  minHeight: '42px',
+                  padding: '9px 18px',
+                  fontSize: '13.5px',
+                  color: copied ? 'var(--ink-white)' : 'var(--ink-secondary)',
+                  borderColor: copied ? 'var(--border-hover)' : 'var(--border-regular)',
                 }}
               >
                 {copied ? <Check size={15} /> : <Mail size={15} />}
                 <span>{copied ? 'Copied to clipboard' : `Copy: ${recipientEmail}`}</span>
               </button>
 
-              <button
-                type="submit"
-                className="btn btn-primary"
-                style={{ padding: '0.75rem 1.8rem', fontSize: '0.95rem' }}
-              >
+              <button type="submit" className="pill-btn pill-btn--brand">
                 <span>Send Suggestion</span>
-                <Send size={16} />
+                <Send size={15} />
               </button>
             </div>
           </form>

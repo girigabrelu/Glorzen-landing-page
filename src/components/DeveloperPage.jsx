@@ -1,9 +1,9 @@
-import React, { useState } from 'react'
+import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Layers, Terminal, Code2, Compass, ArrowRight } from 'lucide-react'
 import glorzenLogo from '../assets/glorzen-logo.png'
+import { GlorzenBrand } from './EditorialPrimitives'
 
-/* Dedicated Social Button with exclusive subtle hover glows */
 function SocialButton({ label, href, icon, title, external, glowClass }) {
   return (
     <a
@@ -22,7 +22,6 @@ function SocialButton({ label, href, icon, title, external, glowClass }) {
         height: '50px',
         borderRadius: '12px',
         cursor: 'pointer',
-        textDecoration: 'none'
       }}
     >
       {icon}
@@ -30,7 +29,6 @@ function SocialButton({ label, href, icon, title, external, glowClass }) {
   )
 }
 
-/* Social Icons */
 function GitHubIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -57,9 +55,13 @@ function EmailIcon() {
 }
 
 export default function DeveloperPage() {
+  useEffect(() => {
+    document.title = 'Giri Gabrelu — Developer of Glorzen'
+  }, [])
+
   const roles = [
-    { label: 'Developer of Glorzen', icon: <Code2 size={13} style={{ color: 'var(--accent-primary-light)' }} /> },
-    { label: 'B.Tech Student', icon: <Layers size={13} style={{ color: 'var(--accent-rose)' }} /> },
+    { label: 'Developer of Glorzen', icon: <Code2 size={13} /> },
+    { label: 'B.Tech Student', icon: <Layers size={13} /> },
   ]
 
   const socials = [
@@ -69,7 +71,7 @@ export default function DeveloperPage() {
       icon: <GitHubIcon />,
       title: 'View GitHub Profile',
       external: true,
-      glowClass: 'social-link-github'
+      glowClass: 'social-link-github',
     },
     {
       label: 'LinkedIn',
@@ -77,7 +79,7 @@ export default function DeveloperPage() {
       icon: <LinkedInIcon />,
       title: 'View LinkedIn Profile',
       external: true,
-      glowClass: 'social-link-linkedin'
+      glowClass: 'social-link-linkedin',
     },
     {
       label: 'Email',
@@ -85,7 +87,7 @@ export default function DeveloperPage() {
       icon: <EmailIcon />,
       title: 'Send Email to Giri Gabrelu',
       external: false,
-      glowClass: 'social-link-email'
+      glowClass: 'social-link-email',
     },
   ]
 
@@ -93,12 +95,10 @@ export default function DeveloperPage() {
     <div
       style={{
         minHeight: '100vh',
-        background: 'var(--bg-dark)',
-        color: 'var(--text-primary)',
-        fontFamily: 'var(--font-body)',
-        position: 'relative',
+        backgroundColor: 'var(--bg-noir)',
+        color: 'var(--ink-bone)',
         display: 'flex',
-        flexDirection: 'column'
+        flexDirection: 'column',
       }}
     >
       {/* Top Header */}
@@ -107,11 +107,11 @@ export default function DeveloperPage() {
           position: 'sticky',
           top: 0,
           zIndex: 100,
-          background: 'rgba(10, 13, 20, 0.92)',
+          background: 'rgba(9, 9, 10, 0.92)',
           backdropFilter: 'blur(16px)',
           WebkitBackdropFilter: 'blur(16px)',
           borderBottom: '1px solid var(--border-subtle)',
-          padding: '0.85rem 0',
+          padding: '14px 0',
         }}
       >
         <div
@@ -121,58 +121,15 @@ export default function DeveloperPage() {
           <Link
             to="/"
             id="dev-back-btn"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              fontSize: '0.88rem',
-              fontWeight: 500,
-              color: 'var(--text-secondary)',
-              textDecoration: 'none',
-              transition: 'color var(--transition-fast)',
-              padding: '0.4rem 0.8rem',
-              borderRadius: '9999px',
-              background: 'rgba(255, 255, 255, 0.04)',
-              border: '1px solid var(--border-subtle)',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = '#ffffff'
-              e.currentTarget.style.borderColor = 'var(--border-regular)'
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = 'var(--text-secondary)'
-              e.currentTarget.style.borderColor = 'var(--border-subtle)'
-            }}
+            className="pill-btn pill-btn--outline"
+            style={{ minHeight: '38px', padding: '7px 16px', fontSize: '13.5px' }}
           >
             <ArrowLeft size={15} />
             <span>Back to Glorzen</span>
           </Link>
 
-          <Link
-            to="/"
-            style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', textDecoration: 'none' }}
-          >
-            <img
-              src={glorzenLogo}
-              alt="Glorzen Logo"
-              style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '8px',
-                objectFit: 'cover',
-                border: '1px solid rgba(255, 255, 255, 0.12)'
-              }}
-            />
-            <span
-              style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: '1.15rem',
-                fontWeight: 700,
-                color: 'var(--text-primary)',
-              }}
-            >
-              Glorzen
-            </span>
+          <Link to="/" aria-label="Glorzen Home">
+            <GlorzenBrand size={30} fontSize="1.12rem" />
           </Link>
         </div>
       </header>
@@ -181,43 +138,53 @@ export default function DeveloperPage() {
       <main
         style={{
           flex: 1,
-          maxWidth: '740px',
+          maxWidth: '760px',
           width: '100%',
           margin: '0 auto',
-          padding: '3.5rem 1.5rem 5rem',
+          padding: '64px 24px 86px',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
         }}
       >
-        {/* Developer Identity Card */}
-        <div style={{ textAlign: 'center', marginBottom: '2.5rem', width: '100%' }}>
-          <div style={{ marginBottom: '0.85rem' }}>
-            <span className="glass-pill" style={{ fontSize: '0.78rem', padding: '0.3rem 0.85rem' }}>
-              <Terminal size={13} style={{ color: 'var(--accent-primary-light)' }} />
-              <span>Developer Profile</span>
-            </span>
+        {/* Identity Header */}
+        <div style={{ textAlign: 'center', marginBottom: '44px', width: '100%' }}>
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '7px',
+              fontSize: '12px',
+              fontWeight: 600,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: 'var(--ink-muted)',
+              marginBottom: '16px',
+            }}
+          >
+            <Terminal size={13} />
+            <span>Developer Profile</span>
           </div>
 
           <h1
+            className="font-editorial"
             style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(2.2rem, 6vw, 3.2rem)',
-              fontWeight: 800,
-              letterSpacing: '-0.025em',
-              marginBottom: '0.6rem',
+              fontSize: 'clamp(44px, 6vw, 68px)',
+              lineHeight: 1.05,
+              letterSpacing: '-0.035em',
+              color: 'var(--ink-white)',
+              marginBottom: '18px',
             }}
           >
-            <span className="gradient-text">Giri Gabrelu</span>
+            Giri Gabrelu
           </h1>
 
           <div
             style={{
               display: 'flex',
               flexWrap: 'wrap',
-              gap: '0.55rem',
+              gap: '10px',
               justifyContent: 'center',
-              marginTop: '0.85rem',
             }}
           >
             {roles.map(({ label, icon }) => (
@@ -226,14 +193,14 @@ export default function DeveloperPage() {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.35rem',
-                  padding: '0.3rem 0.75rem',
+                  gap: '6px',
+                  padding: '6px 14px',
                   borderRadius: '9999px',
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid var(--border-subtle)',
-                  fontSize: '0.82rem',
-                  color: 'var(--text-secondary)',
-                  fontWeight: 500
+                  background: 'var(--bg-surface)',
+                  border: '1px solid var(--border-regular)',
+                  fontSize: '13px',
+                  color: 'var(--ink-secondary)',
+                  fontWeight: 600,
                 }}
               >
                 {icon}
@@ -243,74 +210,49 @@ export default function DeveloperPage() {
           </div>
         </div>
 
-        {/* About the Developer Card */}
+        {/* About the Developer */}
         <div
-          className="glass-card"
+          className="editorial-card"
           style={{
             width: '100%',
-            padding: '2.25rem',
-            borderRadius: '20px',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-regular)',
-            marginBottom: '1.75rem'
+            padding: '32px',
+            marginBottom: '22px',
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              marginBottom: '0.85rem',
-            }}
-          >
-            <Compass size={16} style={{ color: 'var(--accent-primary-light)' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+            <Compass size={16} style={{ color: 'var(--ink-muted)' }} />
             <h2
               style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: '0.78rem',
+                fontSize: '12px',
                 fontWeight: 700,
-                color: 'var(--text-muted)',
-                letterSpacing: '0.08em',
+                color: 'var(--ink-muted)',
+                letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                margin: 0,
               }}
             >
               About the Developer
             </h2>
           </div>
 
-          <p
-            style={{
-              fontSize: '1rem',
-              lineHeight: 1.75,
-              color: '#cbd5e1',
-              margin: 0,
-            }}
-          >
-            Hi, I'm Giri Gabrelu — passionate about building expressive, meaningful digital platforms. I love turning human-centric concepts into clean, fluid, and intuitive user experiences. Glorzen is the primary product I am developing — uniting thoughtful frontend engineering, calm aesthetics, and authentic emotional expression into a unified sanctuary.
+          <p style={{ fontSize: '16.5px', lineHeight: 1.75, color: 'var(--ink-bone)' }}>
+            Hi, I&apos;m Giri Gabrelu — passionate about building expressive, meaningful digital
+            platforms. I love turning human-centric concepts into clean, fluid, and intuitive user
+            experiences. Glorzen is the primary product I am developing — uniting thoughtful
+            frontend engineering, calm aesthetics, and authentic emotional expression into a unified
+            sanctuary.
           </p>
         </div>
 
         {/* Glorzen Connection Card */}
         <div
-          className="glass-card"
+          className="editorial-card"
           style={{
             width: '100%',
-            padding: '2.25rem',
-            borderRadius: '20px',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-accent)',
-            marginBottom: '2.5rem'
+            padding: '32px',
+            marginBottom: '42px',
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.65rem',
-              marginBottom: '0.85rem',
-            }}
-          >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
             <img
               src={glorzenLogo}
               alt="Glorzen"
@@ -319,88 +261,72 @@ export default function DeveloperPage() {
                 height: '28px',
                 borderRadius: '7px',
                 objectFit: 'cover',
-                border: '1px solid rgba(255, 255, 255, 0.1)'
+                border: '1px solid var(--border-regular)',
               }}
             />
-            <span
-              style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: '1rem',
-                fontWeight: 700,
-                color: 'var(--text-primary)',
-              }}
-            >
+            <span style={{ fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-white)' }}>
               Glorzen Platform
             </span>
           </div>
 
           <h3
+            className="font-editorial"
             style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: '1.25rem',
-              fontWeight: 700,
-              color: 'var(--text-primary)',
-              marginBottom: '0.6rem',
-              lineHeight: 1.3,
+              fontSize: '28px',
+              lineHeight: 1.2,
+              color: 'var(--ink-white)',
+              marginBottom: '10px',
             }}
           >
-            Where feelings become <span className="gradient-text">connections.</span>
+            Where feelings become connections.
           </h3>
 
           <p
             style={{
-              fontSize: '0.92rem',
-              color: 'var(--text-secondary)',
+              fontSize: '15px',
+              color: 'var(--ink-secondary)',
               lineHeight: 1.65,
-              marginBottom: '1.25rem',
+              marginBottom: '20px',
             }}
           >
-            Glorzen was created to give genuine human emotions a home in modern digital media. Designed with care to empower authentic connections that truly matter without algorithmic clutter.
+            Glorzen was created to give genuine human emotions a home in modern digital media.
+            Designed with care to empower authentic connections that truly matter without
+            algorithmic clutter.
           </p>
 
           <Link
             to="/"
+            className="editorial-link"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.45rem',
-              fontSize: '0.85rem',
+              gap: '7px',
+              fontSize: '14px',
               fontWeight: 600,
-              color: '#c7d2fe',
-              textDecoration: 'none',
-              transition: 'color var(--transition-fast)',
+              color: 'var(--ink-white)',
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#c7d2fe')}
           >
             <span>Explore Glorzen Platform</span>
             <ArrowRight size={14} />
           </Link>
         </div>
 
-        {/* Contact Links with Special Subtle Glows (GitHub, LinkedIn, Email ONLY) */}
+        {/* Contact Links */}
         <div style={{ textAlign: 'center', width: '100%' }}>
           <p
             style={{
-              fontSize: '0.74rem',
+              fontSize: '12px',
               fontWeight: 700,
-              letterSpacing: '0.1em',
+              letterSpacing: '0.12em',
               textTransform: 'uppercase',
-              color: 'var(--text-muted)',
-              marginBottom: '1.15rem',
+              color: 'var(--ink-muted)',
+              marginBottom: '18px',
             }}
           >
             Get in Touch
           </p>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '1rem',
-            }}
-          >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px' }}>
             {socials.map((social) => (
               <SocialButton key={social.label} {...social} />
             ))}
@@ -412,13 +338,13 @@ export default function DeveloperPage() {
       <footer
         style={{
           borderTop: '1px solid var(--border-subtle)',
-          padding: '1.75rem 1.5rem',
+          padding: '28px 24px',
           textAlign: 'center',
-          background: '#090c13',
+          backgroundColor: 'var(--bg-obsidian)',
         }}
       >
-        <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0 }}>
-          © 2026 Glorzen &bull; Built with intention by Giri Gabrelu
+        <p style={{ fontSize: '13.5px', color: 'var(--ink-muted)' }}>
+          &copy; 2026 Glorzen &bull; Built with intention by Giri Gabrelu
         </p>
       </footer>
     </div>

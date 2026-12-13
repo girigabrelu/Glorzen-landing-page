@@ -1,9 +1,8 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Code2, Mail, ArrowRight } from 'lucide-react'
-import glorzenLogo from '../assets/glorzen-logo.png'
+import { GlorzenBrand } from './EditorialPrimitives'
 
-/* SVG Icons for Social Links */
 function GitHubIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -38,53 +37,59 @@ export default function Footer() {
     { name: 'Community', href: '#community' },
     { name: 'FAQ', href: '#faq' },
     { name: 'Privacy Policy', href: '/privacy-policy', isRoute: true, highlight: true },
-    { name: 'Developer', href: '/developer', isRoute: true }
+    { name: 'Developer', href: '/developer', isRoute: true },
   ]
+
+  const scrollToTop = () => {
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
+  }
 
   return (
     <footer
       style={{
         borderTop: '1px solid var(--border-subtle)',
-        background: '#090c13',
-        paddingTop: '3.75rem',
-        paddingBottom: '2.5rem',
-        position: 'relative'
+        backgroundColor: 'var(--bg-obsidian)',
+        color: 'var(--ink-bone)',
+        paddingTop: '72px',
+        paddingBottom: '42px',
+        position: 'relative',
       }}
     >
       <div className="container">
+        {/* Top Columns */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '2.5rem',
-            paddingBottom: '2.5rem',
-            borderBottom: '1px solid var(--border-subtle)'
+            gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+            gap: '40px',
+            paddingBottom: '44px',
+            borderBottom: '1px solid var(--border-subtle)',
           }}
         >
           {/* Brand Column */}
           <div style={{ maxWidth: '320px' }}>
-            <a href="#hero" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', marginBottom: '0.85rem' }}>
-              <img
-                src={glorzenLogo}
-                alt="Glorzen"
-                style={{
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '10px',
-                  objectFit: 'cover',
-                  border: '1px solid rgba(255, 255, 255, 0.12)'
-                }}
-              />
-              <span style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                Glorzen
-              </span>
+            <a href="#hero" style={{ display: 'inline-flex', alignItems: 'center', marginBottom: '16px' }}>
+              <GlorzenBrand size={34} fontSize="1.25rem" />
             </a>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-              A sanctuary for thoughts, feelings, and genuine human connection. Built for self-expression over algorithmic performance.
+            <p
+              style={{
+                color: 'var(--ink-secondary)',
+                fontSize: '14.5px',
+                lineHeight: 1.65,
+                marginBottom: '20px',
+              }}
+            >
+              A sanctuary for thoughts, feelings, and genuine human connection. Built for
+              self-expression over algorithmic performance.
             </p>
 
-            {/* Special Social Links (GitHub, LinkedIn, Email ONLY) with exclusive subtle hover glows */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+            {/* Social Links (GitHub, LinkedIn, Email) */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <a
                 href="https://github.com/girigabrelu"
                 target="_blank"
@@ -98,12 +103,11 @@ export default function Footer() {
                   justifyContent: 'center',
                   width: '38px',
                   height: '38px',
-                  borderRadius: '10px'
+                  borderRadius: '10px',
                 }}
               >
                 <GitHubIcon />
               </a>
-
               <a
                 href="https://www.linkedin.com/in/giri-gabrelu-850917380"
                 target="_blank"
@@ -117,12 +121,11 @@ export default function Footer() {
                   justifyContent: 'center',
                   width: '38px',
                   height: '38px',
-                  borderRadius: '10px'
+                  borderRadius: '10px',
                 }}
               >
                 <LinkedInIcon />
               </a>
-
               <a
                 href="mailto:girigabrelu04@gmail.com"
                 className="social-link-email"
@@ -134,7 +137,7 @@ export default function Footer() {
                   justifyContent: 'center',
                   width: '38px',
                   height: '38px',
-                  borderRadius: '10px'
+                  borderRadius: '10px',
                 }}
               >
                 <EmailIcon />
@@ -142,56 +145,47 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links Column */}
+          {/* Navigation Column */}
           <div>
-            <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '1.15rem' }}>Navigation</h4>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
+            <h4
+              style={{
+                fontSize: '13px',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.1em',
+                color: 'var(--ink-muted)',
+                marginBottom: '18px',
+              }}
+            >
+              Navigation
+            </h4>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px 18px' }}>
               {footerLinks.map((link) =>
                 link.isRoute ? (
                   <Link
                     key={link.name}
                     to={link.href}
                     id={`footer-${link.name.toLowerCase().replace(/\s+/g, '-')}-link`}
+                    className="editorial-link"
                     style={{
-                      fontSize: '0.85rem',
-                      color: link.highlight ? '#c7d2fe' : 'var(--text-secondary)',
+                      fontSize: '14.5px',
+                      color: link.highlight ? 'var(--ink-white)' : 'var(--ink-secondary)',
                       fontWeight: link.highlight ? 600 : 400,
-                      transition: 'color var(--transition-fast)',
-                      textDecoration: 'none',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.35rem'
+                      width: 'fit-content',
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = link.highlight ? '#c7d2fe' : 'var(--text-secondary)')}
                   >
-                    <span>{link.name}</span>
-                    {link.highlight && (
-                      <span
-                        style={{
-                          fontSize: '0.62rem',
-                          background: 'var(--accent-primary-subtle)',
-                          color: '#c7d2fe',
-                          padding: '0.1rem 0.35rem',
-                          borderRadius: '4px',
-                          border: '1px solid rgba(91, 101, 220, 0.3)'
-                        }}
-                      >
-                        Policy
-                      </span>
-                    )}
+                    {link.name}
                   </Link>
                 ) : (
                   <a
                     key={link.name}
                     href={link.href}
+                    className="editorial-link"
                     style={{
-                      fontSize: '0.85rem',
-                      color: 'var(--text-secondary)',
-                      transition: 'color var(--transition-fast)'
+                      fontSize: '14.5px',
+                      color: 'var(--ink-secondary)',
+                      width: 'fit-content',
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                   >
                     {link.name}
                   </a>
@@ -200,22 +194,49 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Contact & Support Column */}
+          {/* Direct Reach Column */}
           <div>
-            <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '1.15rem' }}>Direct Reach</h4>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '0.9rem' }}>
+            <h4
+              style={{
+                fontSize: '13px',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.1em',
+                color: 'var(--ink-muted)',
+                marginBottom: '18px',
+              }}
+            >
+              Direct Reach
+            </h4>
+            <p
+              style={{
+                fontSize: '14.5px',
+                color: 'var(--ink-secondary)',
+                lineHeight: 1.6,
+                marginBottom: '14px',
+              }}
+            >
               Have inquiries, feedback, or need community support? Reach out directly to our team.
             </p>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.84rem', color: '#c7d2fe', marginBottom: '1rem' }}>
-              <Mail size={14} />
-              <a href="mailto:team.glorzen@gmail.com" style={{ color: '#c7d2fe', textDecoration: 'none' }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                fontSize: '14.5px',
+                color: 'var(--ink-white)',
+                marginBottom: '16px',
+              }}
+            >
+              <Mail size={15} style={{ color: 'var(--ink-muted)' }} />
+              <a href="mailto:team.glorzen@gmail.com" className="editorial-link" style={{ fontWeight: 600 }}>
                 team.glorzen@gmail.com
               </a>
             </div>
             <a
               href="#suggestion"
-              className="btn btn-secondary"
-              style={{ padding: '0.45rem 1rem', fontSize: '0.82rem' }}
+              className="pill-btn pill-btn--outline"
+              style={{ minHeight: '38px', padding: '7px 16px', fontSize: '13px' }}
             >
               Submit Feedback
             </a>
@@ -224,38 +245,44 @@ export default function Footer() {
 
         {/* Developer Spotlight Banner */}
         <div
-          className="glass-card"
+          className="editorial-card"
           style={{
-            margin: '2rem 0 1.25rem',
-            padding: '1.15rem 1.5rem',
-            borderRadius: '16px',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-regular)',
+            margin: '32px 0 28px',
+            padding: '20px 26px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
-            gap: '1rem'
+            gap: '16px',
           }}
         >
           <div>
-            <div style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div
+              style={{
+                color: 'var(--ink-white)',
+                fontWeight: 600,
+                fontSize: '15.5px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+              }}
+            >
               <span>Built by Giri Gabrelu</span>
               <span
                 style={{
-                  fontSize: '0.68rem',
-                  padding: '0.12rem 0.45rem',
+                  fontSize: '11px',
+                  padding: '2px 9px',
                   borderRadius: '9999px',
-                  background: 'var(--accent-primary-subtle)',
-                  color: '#c7d2fe',
-                  border: '1px solid rgba(91, 101, 220, 0.3)',
-                  fontWeight: 600
+                  background: '#1e1e24',
+                  color: 'var(--ink-secondary)',
+                  border: '1px solid var(--border-regular)',
+                  fontWeight: 600,
                 }}
               >
                 Creator
               </span>
             </div>
-            <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.15rem' }}>
+            <div style={{ color: 'var(--ink-muted)', fontSize: '13.5px', marginTop: '3px' }}>
               Developer of Glorzen &bull; B.Tech Student
             </div>
           </div>
@@ -263,16 +290,8 @@ export default function Footer() {
           <Link
             to="/developer"
             id="bottom-meet-developer-btn"
-            className="btn btn-secondary"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              padding: '0.55rem 1.25rem',
-              fontSize: '0.85rem',
-              fontWeight: 600,
-              textDecoration: 'none'
-            }}
+            className="pill-btn pill-btn--outline"
+            style={{ minHeight: '40px', padding: '8px 18px', fontSize: '13.5px' }}
           >
             <Code2 size={15} />
             <span>Meet the Developer</span>
@@ -280,46 +299,54 @@ export default function Footer() {
           </Link>
         </div>
 
-        {/* Bottom Bar */}
+        {/* Prototype Bottom Bar + Back To Top */}
         <div
           style={{
-            paddingTop: '1.5rem',
+            paddingTop: '14px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
-            gap: '1rem',
-            fontSize: '0.82rem',
-            color: 'var(--text-muted)'
+            gap: '16px',
+            fontSize: '13.5px',
+            color: 'var(--ink-muted)',
           }}
         >
-          <div>© 2026 Glorzen. All rights reserved.</div>
-          <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center' }}>
-            <Link
-              to="/privacy-policy"
-              id="footer-bottom-privacy-link"
-              style={{
-                color: 'var(--text-secondary)',
-                textDecoration: 'none',
-                transition: 'color var(--transition-fast)'
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
-            >
+          <div>Glorzen &copy; 2026. All rights reserved.</div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '22px', flexWrap: 'wrap' }}>
+            <Link to="/privacy-policy" id="footer-bottom-privacy-link" className="editorial-link">
               Privacy Policy
             </Link>
-            <Link
-              to="/developer"
-              style={{
-                color: 'var(--text-secondary)',
-                textDecoration: 'none',
-                transition: 'color var(--transition-fast)'
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
-            >
+            <Link to="/developer" className="editorial-link">
               Developer Profile
             </Link>
+            <span style={{ color: 'var(--ink-bone)', fontWeight: 500 }}>Glorzen by Giri</span>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              style={{
+                width: '42px',
+                height: '42px',
+                borderRadius: '50%',
+                backgroundColor: 'var(--ground-paper)',
+                color: 'var(--ink-dark)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '16px',
+                transition: 'transform 160ms ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)'
+              }}
+            >
+              &#8593;
+            </button>
           </div>
         </div>
       </div>

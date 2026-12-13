@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import glorzenLogo from '../assets/glorzen-logo.png'
+import { GlorzenBrand } from './EditorialPrimitives'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -9,52 +9,21 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
+      setScrolled(window.scrollY > 24)
     }
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   const navLinks = [
     { name: 'Home', href: '#hero' },
+    { name: 'About', href: '#about' },
     { name: 'Features', href: '#features' },
     { name: 'Feels', href: '#feels' },
-    { name: 'About', href: '#about' },
     { name: 'Community', href: '#community' },
     { name: 'FAQ', href: '#faq' },
-    { name: 'Download', href: '#download', hasIcon: true },
-    { name: 'Developer', href: '/developer', isRoute: true }
+    { name: 'Developer', href: '/developer', isRoute: true },
   ]
-
-  // Reusable Animated Download SVG Icon
-  const renderDownloadIcon = (size = 16) => (
-    <div className="premium-download-icon" style={{ width: `${size}px`, height: `${size}px` }}>
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-          className="download-tray"
-          d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <g className="download-arrow-group">
-          <path
-            d="M12 3v11"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M7 10l5 5 5-5"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </g>
-      </svg>
-    </div>
-  )
 
   return (
     <header
@@ -64,138 +33,107 @@ export default function Navbar() {
         left: 0,
         right: 0,
         zIndex: 1000,
-        transition: 'background 0.25s ease, border-color 0.25s ease, padding 0.25s ease',
-        background: scrolled ? 'rgba(10, 13, 20, 0.92)' : 'transparent',
+        transition: 'background 240ms ease, border-color 240ms ease, padding 240ms ease',
+        background: scrolled ? 'rgba(9, 9, 11, 0.88)' : 'transparent',
         backdropFilter: scrolled ? 'blur(16px)' : 'none',
         WebkitBackdropFilter: scrolled ? 'blur(16px)' : 'none',
-        borderBottom: scrolled ? '1px solid var(--border-subtle)' : '1px solid transparent',
-        padding: scrolled ? '0.75rem 0' : '1.2rem 0'
+        borderBottom: scrolled ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid transparent',
+        padding: scrolled ? '0.8rem 0' : '1.25rem 0',
       }}
     >
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        {/* Brand Logo */}
-        <a href="#hero" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-          <img
-            src={glorzenLogo}
-            alt="Glorzen Logo"
-            style={{
-              width: '38px',
-              height: '38px',
-              borderRadius: '10px',
-              objectFit: 'cover',
-              border: '1px solid rgba(255, 255, 255, 0.12)'
-            }}
-          />
-          <span
-            style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: '1.35rem',
-              fontWeight: 700,
-              letterSpacing: '-0.02em',
-              color: 'var(--text-primary)'
-            }}
-          >
-            Glorzen
-          </span>
-        </a>
+      <div
+        className="container"
+        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1.5rem' }}
+      >
+        {/* Left: Brand + Primary Navigation */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '2.5rem' }}>
+          <a href="#hero" aria-label="Glorzen Home" style={{ display: 'inline-flex', alignItems: 'center' }}>
+            <GlorzenBrand size={32} fontSize="1.22rem" />
+          </a>
 
-        {/* Desktop Links */}
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '1.75rem' }} className="desktop-nav">
-          {navLinks.map((link) =>
-            link.isRoute ? (
-              <Link
-                key={link.name}
-                to={link.href}
-                style={{
-                  fontSize: '0.92rem',
-                  fontWeight: 500,
-                  color: 'var(--text-secondary)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  transition: 'color var(--transition-fast)',
-                  textDecoration: 'none'
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
-              >
-                <span>{link.name}</span>
-              </Link>
-            ) : (
-              <a
-                key={link.name}
-                href={link.href}
-                style={{
-                  fontSize: '0.92rem',
-                  fontWeight: link.hasIcon ? 600 : 500,
-                  color: link.hasIcon ? '#c7d2fe' : 'var(--text-secondary)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  transition: 'color var(--transition-fast)'
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = link.hasIcon ? '#c7d2fe' : 'var(--text-secondary)')}
-              >
-                {link.hasIcon && renderDownloadIcon(15)}
-                <span>{link.name}</span>
-              </a>
-            )
-          )}
-        </nav>
+          <nav className="desktop-nav" aria-label="Primary" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+            {navLinks.map((link) =>
+              link.isRoute ? (
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  className="editorial-link"
+                  style={{
+                    fontSize: '0.96rem',
+                    fontWeight: 400,
+                    color: 'var(--ink-secondary)',
+                    transition: 'color 180ms ease',
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--ink-white)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink-secondary)')}
+                >
+                  {link.name}
+                </Link>
+              ) : (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="editorial-link"
+                  style={{
+                    fontSize: '0.96rem',
+                    fontWeight: 400,
+                    color: 'var(--ink-secondary)',
+                    transition: 'color 180ms ease',
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--ink-white)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink-secondary)')}
+                >
+                  {link.name}
+                </a>
+              )
+            )}
+          </nav>
+        </div>
 
-        {/* Desktop CTA */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }} className="desktop-cta">
+        {/* Right: Selective Pill CTAs */}
+        <div className="desktop-cta" style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
           <a
             href="#suggestion"
-            className="btn btn-secondary"
-            style={{
-              padding: '0.55rem 1.15rem',
-              fontSize: '0.88rem',
-              fontWeight: 500
-            }}
+            className="pill-btn pill-btn--outline"
+            style={{ minHeight: '38px', padding: '7px 16px', fontSize: '0.84rem' }}
           >
             Have an Idea?
           </a>
           <a
-            href="#download"
-            className="btn btn-primary"
-            style={{
-              padding: '0.58rem 1.25rem',
-              fontSize: '0.88rem',
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem'
-            }}
+            href="https://apkpure.com/p/com.giri.glorzen"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pill-btn"
+            style={{ minHeight: '38px', padding: '7px 18px', fontSize: '0.84rem' }}
           >
-            {renderDownloadIcon(16)}
-            <span>Download Beta</span>
+            Download App
           </a>
         </div>
 
-        {/* Mobile Toggle Button */}
+        {/* Mobile Toggle */}
         <button
+          type="button"
           className="mobile-toggle"
           aria-label="Toggle navigation menu"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-expanded={mobileMenuOpen}
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
           style={{
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid var(--border-regular)',
-            borderRadius: '10px',
-            padding: '0.5rem',
-            color: 'var(--text-primary)',
-            cursor: 'pointer',
             display: 'none',
             alignItems: 'center',
-            justifyContent: 'center'
+            justifyContent: 'center',
+            width: '40px',
+            height: '40px',
+            borderRadius: '10px',
+            background: 'var(--bg-surface)',
+            border: '1px solid var(--border-regular)',
+            color: 'var(--ink-white)',
           }}
         >
-          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div
           style={{
@@ -203,13 +141,14 @@ export default function Navbar() {
             top: '100%',
             left: 0,
             right: 0,
-            background: '#0d111a',
+            background: 'rgba(12, 12, 15, 0.98)',
+            backdropFilter: 'blur(18px)',
+            WebkitBackdropFilter: 'blur(18px)',
             borderBottom: '1px solid var(--border-regular)',
-            boxShadow: 'var(--shadow-lg)',
-            padding: '1.5rem',
+            padding: '1.25rem var(--col-margin) 1.75rem',
             display: 'flex',
             flexDirection: 'column',
-            gap: '1rem'
+            gap: '0.25rem',
           }}
         >
           {navLinks.map((link) =>
@@ -219,18 +158,13 @@ export default function Navbar() {
                 to={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 style={{
+                  padding: '0.75rem 0',
                   fontSize: '1rem',
-                  fontWeight: 500,
-                  color: 'var(--text-primary)',
-                  padding: '0.5rem 0',
-                  borderBottom: '1px solid var(--border-subtle)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  textDecoration: 'none'
+                  color: 'var(--ink-bone)',
+                  borderBottom: '1px solid rgba(255,255,255,0.06)',
                 }}
               >
-                <span>{link.name}</span>
+                {link.name}
               </Link>
             ) : (
               <a
@@ -238,45 +172,53 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 style={{
+                  padding: '0.75rem 0',
                   fontSize: '1rem',
-                  fontWeight: 500,
-                  color: 'var(--text-primary)',
-                  padding: '0.5rem 0',
-                  borderBottom: '1px solid var(--border-subtle)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem'
+                  color: 'var(--ink-bone)',
+                  borderBottom: '1px solid rgba(255,255,255,0.06)',
                 }}
               >
-                {link.hasIcon && renderDownloadIcon(16)}
-                <span>{link.name}</span>
+                {link.name}
               </a>
             )
           )}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.5rem' }}>
+          <Link
+            to="/privacy-policy"
+            onClick={() => setMobileMenuOpen(false)}
+            style={{
+              padding: '0.75rem 0',
+              fontSize: '1rem',
+              color: 'var(--ink-bone)',
+              borderBottom: '1px solid rgba(255,255,255,0.06)',
+            }}
+          >
+            Privacy Policy
+          </Link>
+          <div style={{ paddingTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+            <a
+              href="https://apkpure.com/p/com.giri.glorzen"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="pill-btn"
+              style={{ width: '100%' }}
+            >
+              Download App
+            </a>
             <a
               href="#suggestion"
               onClick={() => setMobileMenuOpen(false)}
-              className="btn btn-secondary"
-              style={{ width: '100%', justifyContent: 'center' }}
+              className="pill-btn pill-btn--outline"
+              style={{ width: '100%' }}
             >
               Have an Idea?
-            </a>
-            <a
-              href="#download"
-              onClick={() => setMobileMenuOpen(false)}
-              className="btn btn-primary"
-              style={{ width: '100%', justifyContent: 'center', gap: '0.5rem' }}
-            >
-              {renderDownloadIcon(16)}
-              <span>Download Beta</span>
             </a>
           </div>
         </div>
       )}
 
       <style>{`
-        @media (max-width: 960px) {
+        @media (max-width: 980px) {
           .desktop-nav, .desktop-cta {
             display: none !important;
           }
