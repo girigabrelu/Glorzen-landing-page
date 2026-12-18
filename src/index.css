@@ -82,6 +82,7 @@ html {
   color: var(--ink-bone);
   font-family: var(--font-sans);
   font-size: 16px;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -735,7 +736,7 @@ button:focus-visible,
     scroll-behavior: auto;
   }
 
-  *,
+  *:not(.orbital-wheel):not(.orbital-counter),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
