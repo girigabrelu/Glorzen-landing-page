@@ -132,7 +132,7 @@ export default function HeroSection() {
                   <img
                     src={glorzenLogo}
                     alt="Glorzen Emblem"
-                    style={{ width: '34px', height: '34px', borderRadius: '9px', objectFit: 'cover' }}
+                    className="orbit-core-logo"
                   />
                 </div>
               </div>

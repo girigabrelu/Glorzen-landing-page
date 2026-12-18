@@ -154,14 +154,22 @@
 }
 
 .orbit-core-emblem {
-  transform: rotateX(calc(-1 * var(--orbit-pitch)));
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
-  border-radius: 12px;
+  padding: 5px;
+  border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  background: #050507;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.orbit-core-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 .orbital-wheel {
@@ -564,6 +572,11 @@
     height: 98px;
   }
 
+  .orbit-core-logo {
+    width: 44px;
+    height: 44px;
+  }
+
   .orbital-card {
     padding: 0.28rem 0.78rem;
   }
@@ -636,6 +649,11 @@
   .orbit-inner-disk {
     width: 78px;
     height: 78px;
+  }
+
+  .orbit-core-logo {
+    width: 34px;
+    height: 34px;
   }
 
   .orbital-card {
