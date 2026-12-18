@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Layers, Terminal, Code2, Compass, ArrowRight } from 'lucide-react'
+import { ArrowLeft, Terminal, Code2, Compass, ArrowRight } from 'lucide-react'
 import glorzenLogo from '../assets/glorzen-logo.png'
 import { GlorzenBrand } from './EditorialPrimitives'
 
@@ -61,7 +61,6 @@ export default function DeveloperPage() {
 
   const roles = [
     { label: 'Developer of Glorzen', icon: <Code2 size={13} /> },
-    { label: 'B.Tech Student', icon: <Layers size={13} /> },
   ]
 
   const socials = [

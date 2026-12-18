@@ -283,7 +283,7 @@ export default function Footer() {
               </span>
             </div>
             <div style={{ color: 'var(--ink-muted)', fontSize: '13.5px', marginTop: '3px' }}>
-              Developer of Glorzen &bull; B.Tech Student
+              Developer of Glorzen
             </div>
           </div>
 
