@@ -11,7 +11,6 @@ import AppPreviewSection from './components/AppPreviewSection'
 import CommunitySection from './components/CommunitySection'
 import PrivacyTrust from './components/PrivacyTrust'
 import FaqSection from './components/FaqSection'
-import FinalCta from './components/FinalCta'
 import SuggestionSection from './components/SuggestionSection'
 import Footer from './components/Footer'
 import DeveloperPage from './components/DeveloperPage'
@@ -43,7 +42,6 @@ function LandingPage() {
         <CommunitySection />
         <PrivacyTrust />
         <FaqSection />
-        <FinalCta />
         <SuggestionSection />
       </main>
       <Footer />

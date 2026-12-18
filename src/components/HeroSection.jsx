@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Shield } from 'lucide-react'
 import glorzenLogo from '../assets/glorzen-logo.png'
+import FinalCta from './FinalCta'
 import {
   EditorialConversationArt,
   PhoneStatusBar,
@@ -187,6 +188,11 @@ export default function HeroSection() {
             </span>
           </div>
         </div>
+
+        {/* ============================================================
+            DOWNLOAD GLORZEN SECTION (Directly below feelings tagline)
+           ============================================================ */}
+        <FinalCta embedded />
 
         {/* ============================================================
             THREE HERO PHONES (Prototype Mobile Interface Stage)
